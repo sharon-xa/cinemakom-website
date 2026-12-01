@@ -5,7 +5,8 @@ import { getRelease } from '../lib/release';
 
 export const GET: APIRoute = async () => {
   const release = await getRelease();
-  const body = { tag: release.tag, builtAt: new Date().toISOString() };
+  // publishedAt also gives the sitemap its lastmod (astro.config.mjs).
+  const body = { tag: release.tag, publishedAt: release.publishedAt, builtAt: new Date().toISOString() };
   return new Response(JSON.stringify(body) + '\n', {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });

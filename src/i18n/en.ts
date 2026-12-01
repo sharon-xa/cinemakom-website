@@ -10,10 +10,11 @@ const en = {
     title: 'Cinemakom: free app for Cinemana on Android, TV, Windows and Linux',
     ogTitle: 'Cinemakom: Cinemana, from a better seat',
     description:
-      'A free, unofficial app for watching Cinemana’s movies and series on Android phones, Android TV, Windows and Linux. Works on Earthlink in Iraq.',
+      'A free, unofficial app for watching Cinemana’s movies and series on Android phones (APK), Android TV and PCs with Windows or Linux. Works on Earthlink in Iraq.',
     ogAlt: 'Cinemakom: a free, unofficial app for Cinemana',
-    tvTitle: 'Download Cinemakom for Android TV and TV boxes',
-    tvDescription: 'Download Cinemakom for Android TV, Google TV and TV boxes.',
+    tvTitle: 'Cinemakom for Android TV: a free app for Cinemana on TVs and TV boxes',
+    tvDescription:
+      'Download Cinemakom free for Android TV, Google TV and TV boxes: the APK and how to install it. An unofficial app for Cinemana that works on Earthlink in Iraq.',
     notFoundTitle: 'This screen is dark · Cinemakom',
   },
   brand: {
@@ -279,7 +280,7 @@ const en = {
         a: 'No. There’s no sign-in. Your favorites and history are stored only on your device.',
       },
       {
-        q: 'Which Android file do I need?',
+        q: 'Which Android file (APK) do I need?',
         a: 'For a phone or tablet, the main phone file. For a TV or TV box, Option 1. If a file says <em>App not installed</em>, try the other one: a wrong file does no harm. <a href="#download">Go to the downloads</a>.',
       },
       {

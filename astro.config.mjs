@@ -2,6 +2,25 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+
+// The sitemap's lastmod: the pages change with a commit or a new release, so
+// the newer of the two. The release date comes from dist/version.json, written
+// earlier in the same build (the sitemap is made after the pages).
+function lastChanged() {
+  const dates = [];
+  try {
+    dates.push(execSync('git log -1 --format=%cI', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim());
+  } catch {}
+  try {
+    dates.push(JSON.parse(readFileSync(new URL('./dist/version.json', import.meta.url), 'utf8')).publishedAt);
+  } catch {}
+  const times = dates.map((d) => Date.parse(d)).filter((t) => !Number.isNaN(t));
+  return times.length ? new Date(Math.max(...times)).toISOString() : undefined;
+}
+/** @type {string | undefined} */
+let lastmod;
 
 // The site lives at https://cinemakom.sharon-xa.com/ (a Render static site).
 // Every internal link goes through url() in src/lib/url.ts, so another domain
@@ -24,6 +43,10 @@ export default defineConfig({
     sitemap({
       i18n: { defaultLocale: 'ar', locales: { ar: 'ar', en: 'en' } },
       filter: (page) => !page.includes('/404'),
+      serialize: (item) => {
+        lastmod ??= lastChanged();
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
   ],
   vite: {

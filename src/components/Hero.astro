@@ -38,6 +38,8 @@ const platformIcons: IconName[] = ['phone', 'tv', 'monitor', 'terminal'];
     <div class="board px-2 py-6 text-center sm:py-9 lg:py-10">
       <p class="eyebrow mb-4 sm:mb-5">{t.hero.eyebrow}</p>
       <h1 id="hero-title" class="headline font-display text-cream">
+        <!-- The name the sign doesn't spell out: for search and screen readers. -->
+        <span class="sr-only">{t.brand.name}: </span>
         {t.hero.headline.map((line, i) => [i > 0 ? ' ' : '', <span class="line">{line}</span>])}
       </h1>
     </div>
