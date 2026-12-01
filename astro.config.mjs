@@ -22,7 +22,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'ar', locales: { ar: 'ar-IQ', en: 'en' } },
+      i18n: { defaultLocale: 'ar', locales: { ar: 'ar', en: 'en' } },
       filter: (page) => !page.includes('/404'),
     }),
   ],
