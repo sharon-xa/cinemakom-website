@@ -1,7 +1,10 @@
-0afdc0ed1f6ed9b8f4ec8ed34fc58b4fadf71daa7642ea9eb850c6746a6d9fcd  cinemakom-v1.0.0-android-arm64-v8a.apk
-d64561db9ee345a96d1dbf6f69ddeb82139d75ecd0367e6e8df4f4830d43bd2c  cinemakom-v1.0.0-android-armeabi-v7a.apk
-947ce633a7889aeda7211744b3a475a3d746b4d4e613a542c06e28238186b5c4  cinemakom-v1.0.0-android-x86_64.apk
-dbd640766996e7597022d3e424625552b9416d561cef10c103387fd8a57a18d6  cinemakom-v1.0.0-ios-unsigned.ipa
-f72dfead89c67bfdaf25715792fded8ed6b6bf9596d76e8971b9b34c8645c3aa  cinemakom-v1.0.0-linux-x64.tar.gz
-3c3063274ee9b4bda4e3594f3f6af82b07cbbc5c0b6b2241037a67d605cd0c9a  cinemakom-v1.0.0-macos.dmg
-4109e068caf41c8915a9d7641b3da614a8a2377a086e7d96ff9bb3107e73fa26  cinemakom-v1.0.0-windows-x64.zip
+9c9d22a23f90e3892dd16fbb37ea0e70fdb17bba72f66d8cfcc5ab7bf1dd40a5  cinemakom-v2.0.0-android-arm64-v8a.apk
+103ec13f7079a8a4f3b709848e6a1d553edafeb6bf8ca8ce71e8f267e4f2881c  cinemakom-v2.0.0-android-armeabi-v7a.apk
+73e1fa041913a279b2e6e9956f49c28d26af2a78e6997baaf8552bb80fe029cf  cinemakom-v2.0.0-android-x86_64.apk
+b804ad9b4efb5135fd9ebaccd1312252e14f96ce3305312e0f5de080e7869b01  cinemakom-v2.0.0-linux-x64-sources.tar
+f01986b86ea2fb7a1b18511b5a44f4b8321e9c040c4fb562cdc3726fec63fa96  cinemakom-v2.0.0-linux-x64.AppImage
+042c8c25c24ac1d6e4c66a512367134ca12ccd7111dbbe19b4d4f11497bdf726  cinemakom-v2.0.0-linux-x64.AppImage.zsync
+8282b50ff83ccf390b6f0337d2c1317b214aab744535541cf0476890d56da26a  cinemakom-v2.0.0-windows-x64-setup.exe
+dda448831f83229561930853c690263c49db7d0be0e5c80a7246153364eed14b  cinemakom-v2.0.0-windows-x64-sources.tar.zst
+bfcfb42ac58f6073bb88afcf7b26a4586f5c673ea4f3450ee0336dc95992c304  cinemakom-v2.0.0-windows-x64.zip
+658953e781badf0e2770dbb4236e741d58433a4d4b115b0ce670a2c885891653  install.sh

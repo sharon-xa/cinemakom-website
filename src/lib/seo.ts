@@ -125,7 +125,7 @@ export function llmsTxt(release: Release): string {
     { ...en.download.devices.phone, targets: ['android-arm64-v8a', 'android-armeabi-v7a', 'android-x86_64'] },
     { ...en.download.devices.tv, targets: ['android-armeabi-v7a', 'android-arm64-v8a'] },
     { ...en.download.devices.windows, targets: ['windows-x64-setup', 'windows-x64'] },
-    { ...en.download.devices.linux, targets: ['linux-x64', 'linux-x64-tar'] },
+    { ...en.download.devices.linux, targets: ['linux-x64'] },
   ];
   const file = (target: string) => {
     const f = release.files[target as (typeof TARGETS)[number]];

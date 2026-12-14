@@ -3,7 +3,7 @@
 // The site's download links come from the app's latest GitHub release, fetched
 // once per build. Nothing about a release (version, file name, size, link) is
 // ever hardcoded.
-import { TARGETS, targetOf as currentTarget, type Target } from './targets';
+import { TARGETS, targetOf, type Target } from './targets';
 import sampleJson from '../data/release.sample.json';
 import sampleSums from '../data/release.sample.SHA256SUMS.txt?raw';
 
@@ -34,7 +34,7 @@ export type Release = {
   pageUrl: string;
   allReleasesUrl: string;
   files: Partial<Record<Target, ReleaseFile>>;
-  /** The release has install.sh (from v2.0.0): Linux installs with one command. */
+  /** The release has install.sh: Linux installs with one command. */
   installScript: boolean;
   /** Where the data came from; 'sample' only happens in local builds. */
   source: 'github' | 'sample';
@@ -45,11 +45,6 @@ export class ReleaseDataError extends Error {
 }
 
 const SUMS_NAME = 'SHA256SUMS.txt';
-
-/** targetOf, plus v1.0.0's Linux tarball (remove with the linux-x64-tar target). */
-export function targetOf(name: string): Target | undefined {
-  return currentTarget(name) ?? (name.endsWith('-linux-x64.tar.gz') ? 'linux-x64-tar' : undefined);
-}
 
 type ApiAsset = { name?: unknown; size?: unknown; browser_download_url?: unknown };
 
@@ -103,7 +98,7 @@ export function pickAssets(json: unknown, sums: Map<string, string> = new Map())
       continue;
     }
     const target = targetOf(a.name);
-    if (!target) continue; // iOS, macOS, checksums, anything new: ignored.
+    if (!target) continue; // Checksums, sources, anything new: ignored.
     const url = a.browser_download_url;
     const bytes = a.size;
     if (typeof url !== 'string' || !url.startsWith('https://github.com/')) continue;
@@ -121,14 +116,6 @@ export function pickAssets(json: unknown, sums: Map<string, string> = new Map())
     files,
     installScript,
   };
-}
-
-/**
- * From v3.0.0 the Linux app needs a system from 2024 (glibc 2.38) with Wayland;
- * v2 ran on systems from 2022. Once v3.0.0 is out, drop this and linuxNeedsV2.
- */
-export function linuxNeeds2024(release: Pick<Release, 'version'>): boolean {
-  return Number.parseInt(release.version, 10) >= 3;
 }
 
 /** Required targets the release doesn't have. */
@@ -166,42 +153,14 @@ export function sampleRelease(): Release {
 }
 
 /**
- * A made-up v2.0.0 with v2's files (installer, AppImage, install.sh; no
- * tarball, no Apple files), to see and test the new install steps before
- * v2.0.0 is published: RELEASE_SAMPLE=v2 npm run dev. Remove it with the
- * linux-x64-tar target. v3.0.0 has the same files: RELEASE_SAMPLE=v3.
- */
-export function sampleReleaseV2(tag: 'v2.0.0' | 'v3.0.0' = 'v2.0.0'): Release {
-  const json = JSON.parse(JSON.stringify(sampleJson).replaceAll('v1.0.0', tag)) as typeof sampleJson;
-  const dl = `https://github.com/sharon-xa/cinemakom/releases/download/${tag}/`;
-  const add = (name: string, size: number) => ({ ...json.assets[0]!, name, size, browser_download_url: dl + name });
-  json.assets = [
-    ...json.assets.filter((a) => a.name.includes('-android-') || a.name.endsWith('-windows-x64.zip')),
-    add(`cinemakom-${tag}-windows-x64-setup.exe`, 31_457_280),
-    add(`cinemakom-${tag}-linux-x64.AppImage`, 62_914_560),
-    add(`cinemakom-${tag}-linux-x64.AppImage.zsync`, 196_608),
-    add(`cinemakom-${tag}-linux-x64-sources.tar`, 104_857_600),
-    add('install.sh', 6_144),
-    add('SHA256SUMS.txt', 900),
-  ];
-  const sums = parseSums(sampleSums.replaceAll('v1.0.0', tag));
-  sums.set(`cinemakom-${tag}-windows-x64-setup.exe`, 'e'.repeat(64));
-  sums.set(`cinemakom-${tag}-linux-x64.AppImage`, 'a'.repeat(64));
-  return { ...pickAssets(json, sums), source: 'sample' };
-}
-
-/**
  * Decides what a build uses (the failure rules of §5.1):
  * - CI: the live release, complete with Android files, or the build fails.
  * - Local: the live release; if that fails (offline, rate limit), the sample.
- * - RELEASE_SAMPLE=1 forces the sample (fast offline work); RELEASE_SAMPLE=v2
- *   the made-up v2.0.0, RELEASE_SAMPLE=v3 the same as v3.0.0.
+ * - RELEASE_SAMPLE=1 forces the sample (fast offline work).
  */
 export async function loadRelease(env: NodeJS.ProcessEnv = process.env): Promise<Release> {
   const ci = Boolean(env.CI);
   if (env.RELEASE_SAMPLE === '1' && !ci) return sampleRelease();
-  if (env.RELEASE_SAMPLE === 'v2' && !ci) return sampleReleaseV2();
-  if (env.RELEASE_SAMPLE === 'v3' && !ci) return sampleReleaseV2('v3.0.0');
   let release: Release;
   try {
     release = await fetchLatestRelease(env);

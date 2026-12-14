@@ -15,7 +15,7 @@ import Icon, { type IconName } from './Icon.astro';
 import FileLink from './FileLink.astro';
 import Command from './Command.astro';
 import { dict, fill, type Locale } from '../i18n';
-import { INSTALL_SCRIPT_URL, ISSUES_URL, linuxNeeds2024, type Release, type Target } from '../lib/release';
+import { INSTALL_SCRIPT_URL, ISSUES_URL, type Release, type Target } from '../lib/release';
 import { formatDate } from '../lib/format';
 import { absolute, pageUrl, tvAddress } from '../lib/url';
 import { qrSvg } from '../lib/qr';
@@ -34,7 +34,7 @@ const devices: { key: Device; id: string; icon: IconName; targets: Target[] }[] 
   { key: 'phone', id: 'android', icon: 'phone', targets: ['android-arm64-v8a', 'android-armeabi-v7a', 'android-x86_64'] },
   { key: 'tv', id: 'tv', icon: 'tv', targets: ['android-armeabi-v7a', 'android-arm64-v8a'] },
   { key: 'windows', id: 'windows', icon: 'monitor', targets: ['windows-x64-setup', 'windows-x64'] },
-  { key: 'linux', id: 'linux', icon: 'terminal', targets: ['linux-x64', 'linux-x64-tar'] },
+  { key: 'linux', id: 'linux', icon: 'terminal', targets: ['linux-x64'] },
 ];
 
 const version = fill(t.hero.caption, {
@@ -44,36 +44,17 @@ const version = fill(t.hero.caption, {
 // The TV address breaks only before its path, never inside the host name.
 const [tvHost, ...tvPath] = tvAddress().split('/');
 const qr = await qrSvg(absolute(pageUrl(locale, 'home', 'android')), d.qrAlt);
-// Which install steps to show follows the release's files: v1.0.0 has a zip and
-// a tarball; from v2.0.0 there's an installer, an AppImage and install.sh.
-// Once v1.0.0 is no longer the latest release, drop the tarball branch.
+// Which install steps to show follows the release's files: if one came without
+// the installer or install.sh, the zip and the AppImage lead instead.
 const winSetup = Boolean(release.files['windows-x64-setup']);
 const windowsFile =
   release.files[winSetup ? 'windows-x64-setup' : 'windows-x64']?.name ?? 'cinemakom-<version>-windows-x64-setup.exe';
 const appImage = release.files['linux-x64'];
-const linuxTar = !appImage && Boolean(release.files['linux-x64-tar']);
-const linux2024 = linuxNeeds2024(release);
 const linuxScript = release.installScript && Boolean(appImage);
 const appImageFile = appImage?.name ?? 'cinemakom-<version>-linux-x64.AppImage';
 const linuxInstall = `curl -fsSL ${INSTALL_SCRIPT_URL} | bash`;
 const linuxUninstall = `curl -fsSL ${INSTALL_SCRIPT_URL} | bash -s -- --uninstall`;
 const linuxChmod = `chmod +x ${appImageFile}\n./${appImageFile}`;
-const linuxFile = linuxTar ? release.files['linux-x64-tar']!.name : appImageFile;
-const desktopFile = 'io.github.sharon_xa.cinemakom.desktop';
-const linuxRun = [`mkdir -p ~/.local/opt`, `tar -xzf ${linuxFile} -C ~/.local/opt`, `~/.local/opt/cinemakom/cinemakom`].join('\n');
-const linuxDesktop = [
-  `mkdir -p ~/.local/share/applications ~/.local/share/icons`,
-  `cp -r ~/.local/opt/cinemakom/packaging/icons/hicolor ~/.local/share/icons/`,
-  `sed "s|^Exec=.*|Exec=$HOME/.local/opt/cinemakom/cinemakom|" \\`,
-  `  ~/.local/opt/cinemakom/packaging/${desktopFile} \\`,
-  `  > ~/.local/share/applications/${desktopFile}`,
-].join('\n');
-const distros: [string, string][] = [
-  [s.distros.debianNew, 'sudo apt install libmpv2'],
-  [s.distros.debianOld, 'sudo apt install libmpv1'],
-  [s.distros.fedora, 'sudo dnf install mpv-libs'],
-  [s.distros.arch, 'sudo pacman -S mpv'],
-];
 const sums = (targets: Target[]) =>
   targets.flatMap((tg) => {
     const f = release.files[tg];
@@ -286,94 +267,52 @@ const sums = (targets: Target[]) =>
       {/* ---------- Linux ---------- */}
       <article id="linux" class="panel panel-linux" aria-labelledby="h-linux">
         <h3 id="h-linux" class="panel-title"><Icon name="terminal" size={24} />{d.devices.linux.name}</h3>
-        {
-          linuxTar ? (
-            <>
-              <FileLink locale={locale} release={release} target="linux-x64-tar" label={d.buttons.linux} primary />
-              <details class="more" open>
-                <summary>{d.install}<Icon name="chevronDown" size={20} class="chev" /></summary>
-                <ol class="steps">
-                  <li>
-                    {s.linuxDeps}
-                    <table class="distros">
-                      <tbody>
-                        {distros.map(([name, cmd]) => (
-                          <tr>
-                            <th scope="row">{name}</th>
-                            <td>
-                              <code dir="ltr">{cmd}</code>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </li>
-                  <li>
-                    {s.linuxRun}
-                    <pre dir="ltr"><code>{linuxRun}</code></pre>
-                  </li>
-                  <li>
-                    {s.linuxDesktop} <span set:html={s.linuxDesktopNote} />
-                    <pre dir="ltr"><code>{linuxDesktop}</code></pre>
-                  </li>
-                </ol>
-              </details>
-              <details class="more">
-                <summary>{d.update}<Icon name="chevronDown" size={20} class="chev" /></summary>
-                <p class="pb-2 text-cream-soft">{s.linuxUpdate}</p>
-              </details>
-            </>
-          ) : (
-            <>
-              {linuxScript ? (
-                <div class="text-cream-soft">
-                  <p set:html={s.linuxScriptLead} />
-                  <Command locale={locale} text={linuxInstall} />
-                  <p class="mt-3" set:html={s.linuxScriptAfter} />
-                </div>
-              ) : (
-                <FileLink locale={locale} release={release} target="linux-x64" label={d.buttons.linux} primary />
-              )}
-              <p class="mt-4 max-w-[60ch] text-caption text-dust">{linux2024 ? s.linuxNeeds : s.linuxNeedsV2}</p>
-              {linux2024 ? <p class="mt-2 max-w-[60ch] text-caption text-dust">{s.linuxOlder}</p> : null}
-              <details class="more" open={!linuxScript}>
-                <summary>{linuxScript ? s.linuxAppImage : d.install}<Icon name="chevronDown" size={20} class="chev" /></summary>
-                {linuxScript ? (
-                  <div class="mb-4">
-                    <FileLink locale={locale} release={release} target="linux-x64" label={d.buttons.appImage} />
-                  </div>
-                ) : null}
-                <ol class="steps">
-                  <li>
-                    {s.linuxChmod}
-                    <pre dir="ltr"><code>{linuxChmod}</code></pre>
-                  </li>
-                </ol>
-                <ul class="notes mt-4">{s.linuxAppImageNotes.map((x) => <li set:html={x} />)}</ul>
-              </details>
-              <details class="more">
-                <summary>{d.update}<Icon name="chevronDown" size={20} class="chev" /></summary>
-                <ul class="notes">
-                  {linuxScript ? <li>{s.linuxScriptUpdate}</li> : null}
-                  <li>{s.linuxAppImageUpdate}</li>
-                </ul>
-              </details>
-              <details class="more">
-                <summary>{d.remove}<Icon name="chevronDown" size={20} class="chev" /></summary>
-                <div class="pb-2 text-cream-soft">
-                  {linuxScript ? (
-                    <>
-                      <p>{s.linuxScriptRemove}</p>
-                      <Command locale={locale} text={linuxUninstall} />
-                      <p class="mt-3 mb-3" set:html={s.linuxScriptRemoveNote} />
-                    </>
-                  ) : null}
-                  <p>{s.linuxAppImageRemove}</p>
-                </div>
-              </details>
-            </>
-          )
-        }
+        {linuxScript ? (
+          <div class="text-cream-soft">
+            <p set:html={s.linuxScriptLead} />
+            <Command locale={locale} text={linuxInstall} />
+            <p class="mt-3" set:html={s.linuxScriptAfter} />
+          </div>
+        ) : (
+          <FileLink locale={locale} release={release} target="linux-x64" label={d.buttons.linux} primary />
+        )}
+        <p class="mt-4 max-w-[60ch] text-caption text-dust">{s.linuxNeeds}</p>
+        <p class="mt-2 max-w-[60ch] text-caption text-dust">{s.linuxOlder}</p>
+        <details class="more" open={!linuxScript}>
+          <summary>{linuxScript ? s.linuxAppImage : d.install}<Icon name="chevronDown" size={20} class="chev" /></summary>
+          {linuxScript ? (
+            <div class="mb-4">
+              <FileLink locale={locale} release={release} target="linux-x64" label={d.buttons.appImage} />
+            </div>
+          ) : null}
+          <ol class="steps">
+            <li>
+              {s.linuxChmod}
+              <pre dir="ltr"><code>{linuxChmod}</code></pre>
+            </li>
+          </ol>
+          <ul class="notes mt-4">{s.linuxAppImageNotes.map((x) => <li set:html={x} />)}</ul>
+        </details>
+        <details class="more">
+          <summary>{d.update}<Icon name="chevronDown" size={20} class="chev" /></summary>
+          <ul class="notes">
+            {linuxScript ? <li>{s.linuxScriptUpdate}</li> : null}
+            <li>{s.linuxAppImageUpdate}</li>
+          </ul>
+        </details>
+        <details class="more">
+          <summary>{d.remove}<Icon name="chevronDown" size={20} class="chev" /></summary>
+          <div class="pb-2 text-cream-soft">
+            {linuxScript ? (
+              <>
+                <p>{s.linuxScriptRemove}</p>
+                <Command locale={locale} text={linuxUninstall} />
+                <p class="mt-3 mb-3" set:html={s.linuxScriptRemoveNote} />
+              </>
+            ) : null}
+            <p>{s.linuxAppImageRemove}</p>
+          </div>
+        </details>
         <details class="more" data-sums>
           <summary>{d.check}<Icon name="chevronDown" size={20} class="chev" /></summary>
           <div class="check">
@@ -388,7 +327,7 @@ const sums = (targets: Target[]) =>
               ))
             }
             <p class="mt-2">{d.checkLinux}</p>
-            <pre dir="ltr"><code>sha256sum {linuxFile}</code></pre>
+            <pre dir="ltr"><code>sha256sum {appImageFile}</code></pre>
           </div>
         </details>
       </article>
@@ -584,30 +523,6 @@ const sums = (targets: Target[]) =>
   .panel pre :global(code) {
     padding: 0;
     background: none;
-  }
-  .distros {
-    margin-block: 0.75rem 0.25rem;
-    border-collapse: collapse;
-    font-size: var(--text-caption);
-  }
-  .distros th,
-  .distros td {
-    padding-block: 0.375rem;
-    text-align: start;
-    vertical-align: top;
-  }
-  .distros th {
-    padding-inline-end: 1rem;
-    font-weight: 500;
-    color: var(--color-dust);
-  }
-  @media (max-width: 37.4375rem) {
-    .distros tr {
-      display: grid;
-    }
-    .distros th {
-      padding-block-end: 0;
-    }
   }
   .check {
     display: grid;

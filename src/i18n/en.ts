@@ -74,11 +74,7 @@ const en = {
     items: [
       {
         title: 'All of Cinemana',
-        body: 'Browse movies and series by genre, sort them, filter by language. Series open on their seasons and episodes, and even very long anime seasons come in tidy blocks.',
-      },
-      {
-        title: 'Find anything',
-        body: 'Search by title, or by an actor’s or director’s name. Your recent searches are kept.',
+        body: 'Browse movies and series by genre and language, or search by title, actor or director. Even very long anime seasons come in tidy blocks.',
       },
       {
         title: 'A player that knows the job',
@@ -86,11 +82,15 @@ const en = {
       },
       {
         title: 'Downloads that hold on',
-        body: 'Choose the quality (sizes shown), take whole seasons, pause and resume. Built for slow, unstable connections, with subtitles saved too.',
+        body: 'Choose the quality (sizes shown) or take whole seasons. If the connection drops or the app closes, a download carries on from where it stopped, and every finished video is checked. Subtitles are saved too.',
       },
       {
-        title: 'A real TV app',
-        body: 'Android TV and TV boxes get their own interface, driven entirely by the remote.',
+        title: 'Cinemana down? Keep watching',
+        body: 'When Cinemana can’t be reached, the app tells you why and puts your downloads first. After one episode comes the next one you have.',
+      },
+      {
+        title: 'At home on every screen',
+        body: 'Android TV and TV boxes get their own interface, driven entirely by the remote. On a computer: full keyboard control, context menus, and search always in reach.',
       },
       {
         title: 'Yours, and private',
@@ -224,11 +224,6 @@ const en = {
         'Open <em>Settings</em> → <em>Apps</em> → <em>Installed apps</em> and uninstall Cinemakom. It asks before deleting your library and settings, and never deletes the videos you downloaded. The portable version: delete its folder.', // html
       windowsUpdate:
         'Close Cinemakom, then extract the new zip over the old folder. Your favorites and history are stored elsewhere, so they stay.',
-      linuxDeps: 'Install libmpv, which plays the video:',
-      linuxRun: 'Extract the download and start the app:',
-      linuxDesktop: 'Optional: add Cinemakom to your app menu.',
-      linuxDesktopNote: 'This keeps the app in <code dir="ltr">~/.local/opt/cinemakom</code> and adds its icon and menu entry.',
-      linuxUpdate: 'Close Cinemakom, then run the extract command again with the new file: it replaces the old version. Your favorites and history stay.',
       linuxScriptLead: 'Open a terminal and run this. It installs Cinemakom for your user, with no <code dir="ltr">sudo</code>:', // html
       linuxScriptAfter:
         'Cinemakom then appears in your app menu, or run <code dir="ltr">cinemakom</code>. The command downloads the AppImage below, checks its checksum and sets it up: nothing else to install.', // html
@@ -236,9 +231,6 @@ const en = {
         'For 64-bit (x86-64) Linux from 2024 on with Wayland (X11 isn’t supported), such as Ubuntu 24.04+, Debian 13+, Fedora 40+ or an up-to-date Arch. It brings its own video player, so there’s nothing else to install, and uses the GPU to decode video where it can (tested on NVIDIA).',
       linuxOlder:
         'On an older system, such as Ubuntu 22.04 or Debian 12, stay on version 2.0.0. The install command stops there and keeps the version you have, but AppImage managers don’t check: turn off updates for Cinemakom in them.',
-      // While the latest release is v2 (linuxNeeds2024() in src/lib/release.ts).
-      linuxNeedsV2:
-        'For 64-bit (x86-64) Linux from 2022 on (glibc 2.35 or newer), such as Ubuntu 22.04+, Debian 12+, Fedora or Arch. It brings its own video player, so there’s nothing else to install, and uses the GPU to decode video where it can (tested on NVIDIA).',
       linuxAppImage: 'Or use the AppImage',
       linuxChmod: 'Make it executable and run it:',
       linuxAppImageNotes: [
@@ -254,12 +246,6 @@ const en = {
         'It removes the app, its menu entry and the <code dir="ltr">cinemakom</code> command. Your library and downloads stay.', // html
       linuxAppImageRemove: 'With the AppImage: delete the file. Your library and downloads stay.',
       linuxScriptChecks: 'The install command checks the download against these checksums by itself.',
-      distros: {
-        debianNew: 'Debian 12+, Ubuntu 24.04+, Mint 22+',
-        debianOld: 'Debian 11, Ubuntu 22.04, Mint 21',
-        fedora: 'Fedora',
-        arch: 'Arch, Manjaro',
-      },
     },
   },
   faq: {

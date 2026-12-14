@@ -10,10 +10,6 @@ export const TARGETS = [
   'windows-x64-setup',
   'windows-x64',
   'linux-x64',
-  // The v1.0.0 tarball (needs libmpv). Releases from v2.0.0 have the AppImage
-  // instead: drop this (and its match in release.ts) once v1.0.0 is no longer
-  // the latest release.
-  'linux-x64-tar',
 ] as const;
 
 export type Target = (typeof TARGETS)[number];
@@ -22,9 +18,8 @@ export type Target = (typeof TARGETS)[number];
 const SUFFIX = /-(android-(?:arm64-v8a|armeabi-v7a|x86_64)\.apk|windows-x64(?:-setup\.exe|\.zip)|linux-x64\.AppImage)$/;
 
 /**
- * The target an asset name belongs to, or undefined for anything else (iOS,
- * macOS, checksums, .zsync…). The v1.0.0 tarball is matched in release.ts
- * only: the in-page refresh only applies newer releases, which have none.
+ * The target an asset name belongs to, or undefined for anything else
+ * (checksums, .zsync, sources, whatever a later release adds).
  */
 export function targetOf(name: string): Target | undefined {
   return name.match(SUFFIX)?.[1]!.replace(/\.\w+$/, '') as Target | undefined;
