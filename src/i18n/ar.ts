@@ -289,7 +289,7 @@ const ar: Dict = {
   },
   footer: {
     disclaimer: 'سينماكم مشروع مستقل، ليس من صنع إيرثلنك أو شبكتي أو سينمانا ولا يتبع لأيٍّ منها.',
-    source: 'الشيفرة المصدرية على GitHub',
+    source: 'الكود المصدري على GitHub',
     built: 'تعرض هذه الصفحة سينماكم {tag}، الصادر في {date}.',
     fonts: 'الخطوط: Big Shoulders Display وReem Kufi وIBM Plex Sans وIBM Plex Sans Arabic، بموجب رخصة SIL Open Font License.',
     licences: 'رخص الخطوط',
