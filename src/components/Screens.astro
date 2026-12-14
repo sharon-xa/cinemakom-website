@@ -1,5 +1,5 @@
 ---
-// Screenshots as a film strip (GUIDE §8.5): phone screens in phone frames, all
+// The app on a TV, then its phone screens as a film strip (GUIDE §8.5): phone screens in phone frames, all
 // the same size, in a swipeable scroll-snap row between faint perforations.
 // Built for thumbs: on a phone one screen fills most of the width and the next
 // peeks in, each swipe stops on a screen, and a thin bar shows how far along
@@ -15,18 +15,37 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = dict(locale);
+const tv = { ...t.screens.tv, img: screen(t.screens.tv.file) };
 const items = t.screens.items.map((s) => ({ ...s, img: screen(s.file) }));
 ---
 
 <section class="py-10 sm:py-20" aria-labelledby="screens-title">
-  <div class="wrap flex items-end justify-between gap-6">
-    <SectionHead id="screens-title" eyebrow={t.screens.eyebrow} title={t.screens.title} class="mb-0! sm:mb-0!" />
-    <p class="mb-1 hidden shrink-0 items-center gap-1.5 text-caption text-dust max-sm:inline-flex" aria-hidden="true">
+  <div class="wrap">
+    <SectionHead id="screens-title" eyebrow={t.screens.eyebrow} title={t.screens.title} class="mb-8! sm:mb-10!" />
+    <figure class="tv mx-auto">
+      <div class="rounded-panel border border-velvet bg-booth p-1.5 sm:p-2.5">
+        <Picture
+          src={tv.img}
+          alt={tv.alt}
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          widths={[480, 720, 960, 1280]}
+          sizes="(min-width: 64rem) 876px, 92vw"
+          loading="lazy"
+          decoding="async"
+          style={placeholder(tv.file)}
+          class="lqip block h-auto w-full rounded-card bg-screen"
+        />
+      </div>
+      <div class="stand" aria-hidden="true"></div>
+      <figcaption class="mt-4 text-center text-caption text-dust">{tv.caption}</figcaption>
+    </figure>
+    <p class="mt-10 hidden items-center justify-end gap-1.5 text-caption text-dust max-sm:flex" aria-hidden="true">
       {t.screens.hint}
       <Icon name="chevron" size={16} />
     </p>
   </div>
-  <div class="strip-frame mt-8 sm:mt-10">
+  <div class="strip-frame mt-3 sm:mt-14">
     <ul class="strip" tabindex="0" aria-label={t.screens.title}>
       {
         items.map((s) => (
@@ -43,7 +62,7 @@ const items = t.screens.items.map((s) => ({ ...s, img: screen(s.file) }));
                   loading="lazy"
                   decoding="async"
                   style={placeholder(s.file)}
-                  class="lqip block aspect-[780/1688] h-auto w-full rounded-device-screen bg-screen"
+                  class="lqip block aspect-[1080/2412] h-auto w-full rounded-device-screen bg-screen"
                 />
               </div>
               <figcaption class="mt-3 px-1 text-caption text-dust">{s.caption}</figcaption>
@@ -57,6 +76,20 @@ const items = t.screens.items.map((s) => ({ ...s, img: screen(s.file) }));
 </section>
 
 <style>
+  .tv {
+    max-inline-size: 56rem;
+  }
+  /* The TV's foot: what tells it apart from the computer in the hero. */
+  .stand {
+    inline-size: 28%;
+    block-size: 0.5rem;
+    margin-inline: auto;
+    border: 1px solid var(--color-velvet);
+    border-block-start: 0;
+    border-end-start-radius: var(--radius-thumb);
+    border-end-end-radius: var(--radius-thumb);
+    background: var(--color-booth);
+  }
   .strip-frame {
     border-block: 6px dotted var(--color-velvet);
     padding-block: 1.75rem 1.25rem;

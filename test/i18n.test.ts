@@ -80,6 +80,6 @@ describe('screenshots', () => {
 
   it('every strip item names a screenshot that exists', async () => {
     const { existsSync } = await import('node:fs');
-    for (const d of [ar, en]) for (const s of d.screens.items) expect(existsSync(`src/assets/screens/${s.file}.png`), s.file).toBe(true);
+    for (const d of [ar, en]) for (const s of [...d.screens.items, d.screens.tv]) expect(existsSync(`src/assets/screens/${s.file}.png`), s.file).toBe(true);
   });
 });

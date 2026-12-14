@@ -1,7 +1,6 @@
 ---
 // The screen under the sign: the app on a computer, with a phone standing in
-// front of its corner. The phone covers the computer's side menu, which is on
-// the left of the (English) desktop screenshot in both languages. On phones the
+// front of its far bottom corner, where it covers no row titles. On phones the
 // phone is the star (that's what most visitors hold), so it is drawn larger.
 import { Picture } from 'astro:assets';
 import { placeholder, screen } from '../lib/screens';
@@ -14,7 +13,7 @@ interface Props {
 const { locale, class: cls = '' } = Astro.props;
 const t = dict(locale);
 const phone = screen(`phone-home-${locale}`);
-const desktop = screen('desktop-home-en');
+const desktop = screen(`desktop-home-${locale}`);
 ---
 
 <div class:list={['devices mx-auto grid w-full max-w-[64rem]', cls]}>
@@ -29,7 +28,7 @@ const desktop = screen('desktop-home-en');
       loading="eager"
       fetchpriority="high"
       decoding="async"
-      style={placeholder('desktop-home-en')}
+      style={placeholder(`desktop-home-${locale}`)}
       class="lqip block h-auto w-full rounded-card bg-screen"
     />
   </div>
@@ -59,12 +58,12 @@ const desktop = screen('desktop-home-en');
   /* Phones: a big phone in front, the computer set back behind it. */
   .desktop {
     inline-size: 84%;
-    justify-self: end;
+    justify-self: start;
     align-self: start;
   }
   .phone {
     inline-size: 40%;
-    justify-self: start;
+    justify-self: end;
     margin-block-start: 12%;
   }
   /* From 600 px: the computer is the screen, the phone stands at its corner. */
@@ -76,20 +75,6 @@ const desktop = screen('desktop-home-en');
     .phone {
       inline-size: 24%;
       margin-block-start: 16%;
-    }
-  }
-  /* The desktop screenshot is the English (LTR) one in both languages: keep
-     the phone over its side menu on Arabic pages too. ([dir] rather than
-     :dir(), which Chrome only has from 120.) */
-  :global([dir='rtl']) .phone {
-    justify-self: end;
-  }
-  :global([dir='rtl']) .desktop {
-    justify-self: start;
-  }
-  @media (min-width: 37.5rem) {
-    :global([dir='rtl']) .desktop {
-      justify-self: center;
     }
   }
 </style>

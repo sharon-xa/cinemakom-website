@@ -24,7 +24,7 @@ const t = dict(locale);
 const release = await getRelease();
 // Screenshots for search results: the hero shots, as WebP.
 const shots = await Promise.all(
-  [`phone-home-${locale}`, 'desktop-home-en'].map((name) => getImage({ src: screen(name), format: 'webp', width: 1280 })),
+  [`phone-home-${locale}`, `desktop-home-${locale}`].map((name) => getImage({ src: screen(name), format: 'webp', width: 1280 })),
 );
 const structured = jsonLd({
   locale,

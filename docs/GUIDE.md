@@ -332,9 +332,10 @@ Check the result at 360, 768 and 1440 px wide, in **both languages**, and adjust
 
 ## 9. Screenshots
 
-- Use the app's own screenshots: `~/Projects/personal/cinemakom/build/screenshots/` (phones 780 × 1688, desktop 2560 × 1600). Good ones: `20-phone-home-live`, `22-phone-details-hero`, `23-phone-details-series`, `54-phone-player-ar`, `60-phone-library-continue`, `70-phone-downloads`, `30-desktop-home-live`, `50-desktop-player`, and the Arabic ones (`40-phone-home-ar-live`, `41-phone-details-ar`, `74-phone-downloads-ar`). Look at them before picking: choose those that look best.
+- Use the app's own screenshots, each page in its own language. The current ones are v3.0.0 (2026-12-14): phones 1080 × 2412, taken on the owner's phone by a separate test build (its own app id, made-up library and downloads, real Cinemana titles); computers 2560 × 1600, from the Linux app. The page needs `phone-{home,movie,downloads,episodes,person,library}-{en,ar}`, `desktop-home-{en,ar}` and `tv-details-*`.
+- Before using one, look for what ages or gives something away: seasonal rows (left out of Home), folder paths, error messages, missing posters.
 - Copy the chosen ones into `src/assets/screens/` with clear names. `astro:assets` makes the small AVIF/WebP versions; commit only the PNG originals you use.
-- TV screenshots: there are none in that folder right now. If you want them, **ask the owner** to run `fvm flutter test integration_test/tv_screenshots_test.dart -d linux` in the app repo (it writes `tv-*.png` there). Don't run it yourself.
+- TV screenshots: `tv-details-en` comes from the app repo's `docs/screenshots/`. There is no Arabic one yet, so the Arabic page shows the English one. For more, **ask the owner** to run `fvm flutter test integration_test/tv_screenshots_test.dart -d linux` in the app repo (it writes `tv-*.png` there). Don't run it yourself.
 - Screenshots are pictures: give them `alt` text that says what the screen shows ("The Home screen: a hero banner and rows of posters").
 
 ---
