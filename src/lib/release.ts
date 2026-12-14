@@ -123,6 +123,14 @@ export function pickAssets(json: unknown, sums: Map<string, string> = new Map())
   };
 }
 
+/**
+ * From v3.0.0 the Linux app needs a system from 2024 (glibc 2.38) with Wayland;
+ * v2 ran on systems from 2022. Once v3.0.0 is out, drop this and linuxNeedsV2.
+ */
+export function linuxNeeds2024(release: Pick<Release, 'version'>): boolean {
+  return Number.parseInt(release.version, 10) >= 3;
+}
+
 /** Required targets the release doesn't have. */
 export function missingRequired(release: Pick<Release, 'files'>): Target[] {
   return REQUIRED_TARGETS.filter((t) => !release.files[t]);
@@ -161,24 +169,24 @@ export function sampleRelease(): Release {
  * A made-up v2.0.0 with v2's files (installer, AppImage, install.sh; no
  * tarball, no Apple files), to see and test the new install steps before
  * v2.0.0 is published: RELEASE_SAMPLE=v2 npm run dev. Remove it with the
- * linux-x64-tar target.
+ * linux-x64-tar target. v3.0.0 has the same files: RELEASE_SAMPLE=v3.
  */
-export function sampleReleaseV2(): Release {
-  const json = JSON.parse(JSON.stringify(sampleJson).replaceAll('v1.0.0', 'v2.0.0')) as typeof sampleJson;
-  const dl = 'https://github.com/sharon-xa/cinemakom/releases/download/v2.0.0/';
+export function sampleReleaseV2(tag: 'v2.0.0' | 'v3.0.0' = 'v2.0.0'): Release {
+  const json = JSON.parse(JSON.stringify(sampleJson).replaceAll('v1.0.0', tag)) as typeof sampleJson;
+  const dl = `https://github.com/sharon-xa/cinemakom/releases/download/${tag}/`;
   const add = (name: string, size: number) => ({ ...json.assets[0]!, name, size, browser_download_url: dl + name });
   json.assets = [
     ...json.assets.filter((a) => a.name.includes('-android-') || a.name.endsWith('-windows-x64.zip')),
-    add('cinemakom-v2.0.0-windows-x64-setup.exe', 31_457_280),
-    add('cinemakom-v2.0.0-linux-x64.AppImage', 62_914_560),
-    add('cinemakom-v2.0.0-linux-x64.AppImage.zsync', 196_608),
-    add('cinemakom-v2.0.0-linux-x64-sources.tar', 104_857_600),
+    add(`cinemakom-${tag}-windows-x64-setup.exe`, 31_457_280),
+    add(`cinemakom-${tag}-linux-x64.AppImage`, 62_914_560),
+    add(`cinemakom-${tag}-linux-x64.AppImage.zsync`, 196_608),
+    add(`cinemakom-${tag}-linux-x64-sources.tar`, 104_857_600),
     add('install.sh', 6_144),
     add('SHA256SUMS.txt', 900),
   ];
-  const sums = parseSums(sampleSums.replaceAll('v1.0.0', 'v2.0.0'));
-  sums.set('cinemakom-v2.0.0-windows-x64-setup.exe', 'e'.repeat(64));
-  sums.set('cinemakom-v2.0.0-linux-x64.AppImage', 'a'.repeat(64));
+  const sums = parseSums(sampleSums.replaceAll('v1.0.0', tag));
+  sums.set(`cinemakom-${tag}-windows-x64-setup.exe`, 'e'.repeat(64));
+  sums.set(`cinemakom-${tag}-linux-x64.AppImage`, 'a'.repeat(64));
   return { ...pickAssets(json, sums), source: 'sample' };
 }
 
@@ -187,12 +195,13 @@ export function sampleReleaseV2(): Release {
  * - CI: the live release, complete with Android files, or the build fails.
  * - Local: the live release; if that fails (offline, rate limit), the sample.
  * - RELEASE_SAMPLE=1 forces the sample (fast offline work); RELEASE_SAMPLE=v2
- *   the made-up v2.0.0.
+ *   the made-up v2.0.0, RELEASE_SAMPLE=v3 the same as v3.0.0.
  */
 export async function loadRelease(env: NodeJS.ProcessEnv = process.env): Promise<Release> {
   const ci = Boolean(env.CI);
   if (env.RELEASE_SAMPLE === '1' && !ci) return sampleRelease();
   if (env.RELEASE_SAMPLE === 'v2' && !ci) return sampleReleaseV2();
+  if (env.RELEASE_SAMPLE === 'v3' && !ci) return sampleReleaseV2('v3.0.0');
   let release: Release;
   try {
     release = await fetchLatestRelease(env);

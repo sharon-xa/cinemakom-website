@@ -27,7 +27,15 @@ if ! "$PY" -c 'import fontTools, brotli' 2>/dev/null; then
 fi
 
 LATIN='U+0000-00FF,U+2010-2027,U+2030-203A,U+20AC'
-ARABIC='U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F'
+# The Latin display face is cut in two: what the lettering and the numerals
+# use (capitals, digits, common punctuation), which every page loads, and the
+# rest, which a page only fetches if its text needs it.
+LATIN_CAPS='U+0020-0022,U+0026-0029,U+002C-003B,U+003F,U+0041-005A,U+00B7,U+2013-2014,U+2018-2019,U+201C-201D'
+LATIN_REST='U+0023-0025,U+002A-002B,U+003C-003E,U+0040,U+005B-00B6,U+00B8-00FF,U+2010-2012,U+2015-2017,U+201A-201B,U+201E-2027,U+2030-203A,U+20AC'
+# The letters, marks and punctuation Arabic is written with. The joined forms
+# come along through the fonts' own shaping rules. Not here: the extra letters
+# of Persian, Urdu and others (the site has none; they'd use the system font).
+ARABIC='U+060C,U+061B,U+061F,U+0621-063A,U+0640-0655,U+0670-0671,U+200C-200F'
 FEATURES='*'   # keep every OpenType feature: Arabic shaping, kerning, tnum
 
 # instance <src> <dst> <axis=limits>...: pin or narrow variable axes.
@@ -37,11 +45,11 @@ instance() {
   "$PY" -m fontTools.varLib.instancer "$src" "$@" --output "$dst" --quiet
 }
 
-# subset <src> <name> <unicodes>: write $OUT/<name>.woff2.
+# subset <src> <name> <unicodes> [features]: write $OUT/<name>.woff2.
 subset() {
   "$PY" -m fontTools.subset "$1" \
     --unicodes="$3" \
-    --layout-features="$FEATURES" \
+    --layout-features="${4:-$FEATURES}" \
     --flavor=woff2 \
     --no-hinting \
     --desubroutinize \
@@ -54,7 +62,9 @@ rm -f "$OUT"/*.woff2
 
 # Display, Latin: Big Shoulders Display, 800–900 (still variable).
 instance "$SRC/BigShouldersDisplay-Variable.ttf" "$TMP/bsd.ttf" wght=800:900
-subset "$TMP/bsd.ttf" big-shoulders-display-latin "$LATIN"
+# Kerning only: its alternate letter shapes are never switched on.
+subset "$TMP/bsd.ttf" big-shoulders-display-caps "$LATIN_CAPS" kern,mark,ccmp,locl
+subset "$TMP/bsd.ttf" big-shoulders-display-rest "$LATIN_REST" kern,mark,ccmp,locl
 
 # Display, Arabic: Reem Kufi Bold (700, static).
 instance "$SRC/ReemKufi-Variable.ttf" "$TMP/reem.ttf" wght=700

@@ -24,7 +24,7 @@
 | هاتف أو جهاز لوحي أندرويد | أندرويد 7.0 أو أحدث |
 | Android TV أو Google TV أو TV Box | أندرويد 7.0 أو أحدث |
 | كمبيوتر ويندوز | 64 بت، جُرّب على ويندوز 11 |
-| كمبيوتر لينكس | 64 بت (x86-64)، من 2022 فما بعد |
+| كمبيوتر لينكس | 64 بت (x86-64)، والأنظمة المدعومة مذكورة في الموقع |
 
 - **يعمل عبر إيرثلنك في العراق فقط**، مثل سينمانا نفسها. أما ما تحمّله فتشاهده دون إنترنت وفي أي مكان.
 - **بلا حساب ولا إعلانات ولا تتبّع.** المفضلة وسجلّ المشاهدة يبقيان على جهازك.
@@ -47,7 +47,7 @@
 | Android phone or tablet | Android 7.0 or newer |
 | Android TV, Google TV or TV box | Android 7.0 or newer |
 | Windows computer | 64-bit, tested on Windows 11 |
-| Linux computer | 64-bit (x86-64), from 2022 on |
+| Linux computer | 64-bit (x86-64); the site lists the supported systems |
 
 - **It works only on Earthlink in Iraq**, like Cinemana itself. Titles you download play offline, anywhere.
 - **No account, ads or tracking.** Favorites and history stay on your device.

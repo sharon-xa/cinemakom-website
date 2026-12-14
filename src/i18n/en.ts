@@ -109,11 +109,6 @@ const en = {
         alt: 'A movie’s details on a phone: the poster, title, year and genre, Play and Favorite buttons, the story and the cast.',
       },
       {
-        file: 'phone-quality-en',
-        caption: 'Quality up to 4K',
-        alt: 'The quality picker on a phone, from 2160p (4K) down to 360p, with 1080p chosen.',
-      },
-      {
         file: 'phone-downloads-en',
         caption: 'Downloads, paused and resumed',
         alt: 'The Downloads screen on a phone: one download in progress with its speed and time left, and finished downloads below.',
@@ -238,6 +233,11 @@ const en = {
       linuxScriptAfter:
         'Cinemakom then appears in your app menu, or run <code dir="ltr">cinemakom</code>. The command downloads the AppImage below, checks its checksum and sets it up: nothing else to install.', // html
       linuxNeeds:
+        'For 64-bit (x86-64) Linux from 2024 on with Wayland (X11 isn’t supported), such as Ubuntu 24.04+, Debian 13+, Fedora 40+ or an up-to-date Arch. It brings its own video player, so there’s nothing else to install, and uses the GPU to decode video where it can (tested on NVIDIA).',
+      linuxOlder:
+        'On an older system, such as Ubuntu 22.04 or Debian 12, stay on version 2.0.0. The install command stops there and keeps the version you have, but AppImage managers don’t check: turn off updates for Cinemakom in them.',
+      // While the latest release is v2 (linuxNeeds2024() in src/lib/release.ts).
+      linuxNeedsV2:
         'For 64-bit (x86-64) Linux from 2022 on (glibc 2.35 or newer), such as Ubuntu 22.04+, Debian 12+, Fedora or Arch. It brings its own video player, so there’s nothing else to install, and uses the GPU to decode video where it can (tested on NVIDIA).',
       linuxAppImage: 'Or use the AppImage',
       linuxChmod: 'Make it executable and run it:',

@@ -27,7 +27,7 @@
   --color-current: currentColor;
 
   --font-*: initial;
-  --font-display: 'Big Shoulders Display', 'Reem Kufi', system-ui, sans-serif;
+  --font-display: 'Big Shoulders Display', 'Big Shoulders Roboto', 'Big Shoulders Arial', 'Reem Kufi', system-ui, sans-serif;
   --font-ui: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', monospace;
 

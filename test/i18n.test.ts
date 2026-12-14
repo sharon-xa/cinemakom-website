@@ -50,6 +50,15 @@ describe('dictionaries', () => {
   });
 });
 
+describe('fonts', () => {
+  it('cover every Arabic character on the site (ARABIC in scripts/fonts.sh)', () => {
+    const covered = /[\u060c\u061b\u061f\u0621-\u063a\u0640-\u0655\u0670\u0671\u200c-\u200f]/;
+    const arabic = [...new Set([...leaves(ar), ...leaves(en)].join(''))].filter((c) => /[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/.test(c));
+    expect(arabic.length).toBeGreaterThan(30);
+    expect(arabic.filter((c) => !covered.test(c))).toEqual([]);
+  });
+});
+
 describe('fill', () => {
   it('fills known placeholders and keeps unknown ones', () => {
     expect(fill('v{version} · {date} {x}', { version: '1.0.0', date: '20 Nov 2026' })).toBe('v1.0.0 · 20 Nov 2026 {x}');

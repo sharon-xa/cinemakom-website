@@ -6,6 +6,7 @@ import {
   parseSums,
   sumsUrl,
   missingRequired,
+  linuxNeeds2024,
   loadRelease,
   sampleReleaseV2,
   targetOf,
@@ -92,6 +93,12 @@ describe('pickAssets on a v2.0.0-style release', () => {
     expect(r.files['linux-x64']!.sha256).toBe('a'.repeat(64));
     expect(r.installScript).toBe(true);
     expect(missingRequired(r)).toEqual([]);
+  });
+
+  it('asks for a Linux from 2024 only from v3.0.0 on', () => {
+    expect(linuxNeeds2024(r)).toBe(false);
+    expect(linuxNeeds2024(sampleReleaseV2('v3.0.0'))).toBe(true);
+    expect(linuxNeeds2024({ version: '10.1.0' })).toBe(true);
   });
 
   it('only trusts an install.sh hosted on github.com', () => {

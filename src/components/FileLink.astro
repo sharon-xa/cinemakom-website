@@ -39,8 +39,9 @@ const file = release.files[target];
         <Icon name="download" size={20} class="shrink-0" />
         <span>
           {label}{' '}
-          <span class="whitespace-nowrap">
-            <span class="opacity-70">·</span> <bdi data-target-size={target}>{formatSize(file.bytes, locale)}</bdi>
+          {/* On phones the size has its own line, so the dot never starts one. */}
+          <span class="whitespace-nowrap max-sm:block max-sm:text-caption">
+            <span class="opacity-70 max-sm:hidden">·</span> <bdi data-target-size={target}>{formatSize(file.bytes, locale)}</bdi>
           </span>
         </span>
       </a>

@@ -48,8 +48,8 @@ const structured = jsonLd({
           <Icon name="download" size={36} class="shrink-0" />
           <span>
             {t.download.buttons.tv1}{' '}
-            <span class="whitespace-nowrap">
-              <span class="opacity-70">·</span> <bdi data-target-size="android-armeabi-v7a">{formatSize(one.bytes, locale)}</bdi>
+            <span class="whitespace-nowrap max-sm:block">
+              <span class="opacity-70 max-sm:hidden">·</span> <bdi data-target-size="android-armeabi-v7a">{formatSize(one.bytes, locale)}</bdi>
             </span>
           </span>
         </a>
@@ -69,8 +69,8 @@ const structured = jsonLd({
             <Icon name="download" size={28} class="shrink-0" />
             <span>
               <span set:html={t.tvPage.option2} />{' '}
-              <span class="whitespace-nowrap">
-                <span class="opacity-70">·</span> <bdi data-target-size="android-arm64-v8a">{formatSize(two.bytes, locale)}</bdi>
+              <span class="whitespace-nowrap max-sm:block">
+                <span class="opacity-70 max-sm:hidden">·</span> <bdi data-target-size="android-arm64-v8a">{formatSize(two.bytes, locale)}</bdi>
               </span>
             </span>
           </a>
@@ -114,6 +114,20 @@ const structured = jsonLd({
     gap: 0.875rem;
     font-size: 1.375rem;
     text-align: center;
+  }
+  /* The same address on a phone: long labels wrap, so give them room and
+     softer corners than a pill. */
+  @media (max-width: 37.49rem) {
+    .tv-main {
+      padding: 1rem 1.5rem;
+      font-size: 1.375rem;
+    }
+    .tv-second {
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-panel);
+      font-size: 1.125rem;
+      line-height: 1.5;
+    }
   }
   .tv-main :global(em),
   .tv-second :global(em) {

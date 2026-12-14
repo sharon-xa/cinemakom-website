@@ -6,7 +6,7 @@ import { dict, other, LOCALES, type Locale } from '../i18n';
 import { absolute, pageUrl, url, type Page } from '../lib/url';
 import { jsonForScript } from '../lib/seo';
 import displayAr from '../assets/fonts/reem-kufi-700-arabic.woff2?url';
-import displayEn from '../assets/fonts/big-shoulders-display-latin.woff2?url';
+import displayLatin from '../assets/fonts/big-shoulders-display-caps.woff2?url';
 import uiLatin from '../assets/fonts/ibm-plex-sans-latin.woff2?url';
 import uiArabic400 from '../assets/fonts/ibm-plex-sans-arabic-400.woff2?url';
 import uiArabic600 from '../assets/fonts/ibm-plex-sans-arabic-600.woff2?url';
@@ -32,8 +32,10 @@ const canonical = page ? absolute(pageUrl(locale, page)) : undefined;
 const ogImage = absolute(url(`og-${locale}.png`));
 const ogLocale = locale === 'ar' ? 'ar_IQ' : 'en_GB';
 // The fonts the first view paints with: the hero's display face and the UI
-// faces (Latin covers the digits on Arabic pages too). See fonts.css.
-const preloads = locale === 'ar' ? [displayAr, uiArabic400, uiArabic600, uiLatin] : [displayEn, uiLatin];
+// faces (Latin covers the digits on Arabic pages too, and the name in the
+// header). See fonts.css.
+const preloads =
+  locale === 'ar' ? [displayAr, displayLatin, uiArabic400, uiArabic600, uiLatin] : [displayLatin, uiLatin];
 ---
 
 <!doctype html>
