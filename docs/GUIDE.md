@@ -199,7 +199,7 @@ Build the picker from **radio inputs** (one `name`, real `<label>`s) and reveal 
 - "Other versions" as a `<details>` with the alternatives, each with its one-line reason.
 - "How to install" as a `<details>` with short numbered steps:
   - **Android:** open the downloaded file; if asked, allow your browser to "Install unknown apps"; if Play Protect warns, choose *Install anyway* (it warns about any app that isn't from the Play Store). **Updating:** download the new version and install it over the old one; favorites, history and downloads stay.
-  - **Android TV:** the panel shows the short TV address in large type (`cinemakom.sharon-xa.com/tv`) and three ways in:
+  - **Android TV:** the panel shows the short TV address in large type (`cinemakom.sharon-xa.com/tv`, or `/en/tv` on the English page) and three ways in:
     1. *Downloader* app (by AFTVnews, free on the TV's Play Store): type the address, then pick the TV file on the page that opens.
     2. A USB stick: download the file on a computer, copy it over, open it with the TV's file manager.
     3. A file-sending app such as *Send Files to TV* on the phone and the TV.

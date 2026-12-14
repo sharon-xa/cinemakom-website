@@ -144,7 +144,7 @@ Cinemakom is an independent app for Cinemana, Shabakaty's streaming library of m
 - Latest version: ${release.version}, released ${formatDate(release.publishedAt, 'en')}
 - Works only on an Earthlink internet connection in Iraq (because Cinemana is only reachable there). Downloaded titles play offline anywhere.
 - Website: ${home('en')} (English), ${home('ar')} (Arabic)
-- On a TV, type: ${tvAddress()}
+- On a TV, type: ${tvAddress('en')}
 
 ## Download
 
@@ -170,7 +170,7 @@ ${qa('en')}
 
 - آخر إصدار: ${release.version}، ${formatDate(release.publishedAt, 'ar')}
 - الموقع: ${home('ar')}
-- على التلفاز اكتب: ${tvAddress()}
+- على التلفاز اكتب: ${tvAddress('ar')}
 
 ### المزايا
 

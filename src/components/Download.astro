@@ -42,7 +42,7 @@ const version = fill(t.hero.caption, {
   date: `<span data-version="date">${formatDate(release.publishedAt, locale)}</span>`,
 });
 // The TV address breaks only before its path, never inside the host name.
-const [tvHost, ...tvPath] = tvAddress().split('/');
+const [tvHost, ...tvPath] = tvAddress(locale).split('/');
 const qr = await qrSvg(absolute(pageUrl(locale, 'home', 'android')), d.qrAlt);
 // Which install steps to show follows the release's files: if one came without
 // the installer or install.sh, the zip and the AppImage lead instead.
