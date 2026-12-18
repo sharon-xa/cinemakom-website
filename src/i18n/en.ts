@@ -42,7 +42,6 @@ const en = {
     cta: 'Download',
     // The second button: straight to the web version, for devices without an app.
     web: 'Watch in the browser',
-    webNote: 'iPhone, iPad, Mac or any device',
     caption: 'Version {version} · {date}',
     platformsLabel: 'Runs on',
     platforms: ['Android', 'Android TV', 'Windows', 'Linux'],
