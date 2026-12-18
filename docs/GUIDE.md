@@ -44,7 +44,7 @@ The owner's brief, in short:
 ## 3. Facts about the app (checked 2026-11-23)
 
 - **Repo:** `https://github.com/sharon-xa/cinemakom` (public). *Since 2026-11-23 it has an MIT `LICENSE`, so "open source" is accurate.*
-- **Platforms:** Android phones and tablets, **Android TV / Google TV / TV boxes**, **Windows**, **Linux**. Apple platforms (iPhone, iPad, Mac, Apple TV) are **not supported**, by the owner's decision. Never offer or mention Apple downloads, except one FAQ line saying there's no iPhone/Mac version.
+- **Platforms:** Android phones and tablets, **Android TV / Google TV / TV boxes**, **Windows**, **Linux**. Apple platforms (iPhone, iPad, Mac, Apple TV) are **not supported**, by the owner's decision. Never offer or mention Apple downloads. *Since 2026-12-18:* the web version at `watch.cinemakom.com` (its own repo, `sharon-xa/cinemakom-web`) is offered to iPhone, iPad, Mac and other devices, as a link, with the Earthlink limit and no downloads.
 - **Release workflow:** pushing a tag `v*` builds everything and publishes a GitHub Release with these assets (`<tag>` is e.g. `v1.2.0`):
 
   | Asset | For |
@@ -184,7 +184,7 @@ Four big option cards, in this order:
 
 **TV options are labelled.** Both TV files are always visible as "Option 1" and "Option 2", each saying when to use it, so nobody has to know what 32-bit means. The install steps end with: "If you see *App not installed*, download Option 2 instead." (The owner chose this over a bigger universal APK, 2026-11-23.)
 
-No Apple card. Selected card: 2 px `bulb` border and a filled radio dot, like the app's first-launch language cards.
+No Apple app card; one full-row web-version card (*since 2026-12-18*: "iPhone, iPad, Mac or another device", a link to `watch.cinemakom.com`). Selected card: 2 px `bulb` border and a filled radio dot, like the app's first-launch language cards.
 
 ### 6.3 Without JavaScript
 
@@ -234,7 +234,7 @@ A page made for TV browsers (the Downloader app's browser, the TV's own browser)
 4. **Features:** the "programme" (§8.5), 5–7 items from §3.
 5. **Screenshots:** a horizontal strip (CSS scroll-snap) of phone and desktop screens, matching the page's language (Arabic screens on Arabic pages where they exist). Plus the TV if TV screenshots are available (§9).
 6. **Download** (§6).
-7. **Questions:** 6–9 `<details>` items: Why only Earthlink? Is it official? (No: §7.3.) Is it free? Do I need an account? Which Android file do I need? Does it work outside Iraq or on another provider? (Only downloaded titles.) Is there an iPhone or Mac version? (No.) How do I update? Where do I report a problem? (GitHub issues: `https://github.com/sharon-xa/cinemakom/issues`.)
+7. **Questions:** 6–9 `<details>` items: Why only Earthlink? Is it official? (No: §7.3.) Is it free? Do I need an account? Which Android file do I need? Does it work outside Iraq or on another provider? (Only downloaded titles.) Is there an iPhone or Mac version? (No app; the web version works in the browser.) How do I update? Where do I report a problem? (GitHub issues: `https://github.com/sharon-xa/cinemakom/issues`.)
 8. **Footer:** the mark, the disclaimer (§7.3), GitHub, language switch, font credits, the version the site was built with.
 
 ### 7.3 Copy
@@ -426,7 +426,7 @@ All of check, test, lint:rtl and build must pass before you finish.
 
 ## Don'ts
 - Never say or imply the site or app is official, or affiliated with Earthlink, Shabakaty or Cinemana. No logos or branding of theirs.
-- No Apple downloads or promises (iOS, macOS, tvOS are not supported).
+- No Apple app downloads or promises (iOS, macOS and tvOS apps aren't supported). The web version at watch.cinemakom.com may be offered to iPhone, iPad, Mac and other devices, always with the Earthlink limit and the fact that it can't download.
 - No ratings, scores, likes or "top rated" anything (the app has none).
 - No v1.0.0 upgrade or uninstall warnings (removed by the owner on 2026-11-27).
 - No analytics, trackers, cookies, cookie banners, font CDNs or third-party embeds. The only third-party request at runtime is the optional GitHub API refresh.

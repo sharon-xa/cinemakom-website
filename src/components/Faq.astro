@@ -3,6 +3,7 @@ import SectionHead from './SectionHead.astro';
 import Icon from './Icon.astro';
 import { dict, fill, type Locale } from '../i18n';
 import { ISSUES_URL } from '../lib/release';
+import { WEB_APP_URL } from '../lib/url';
 
 interface Props {
   locale: Locale;
@@ -22,7 +23,7 @@ const t = dict(locale);
               {item.q}
               <Icon name="chevronDown" size={22} class="chev text-dust transition-transform group-open:rotate-180" />
             </summary>
-            <p class="prose-links max-w-[62ch] pb-6 leading-relaxed text-cream-soft" set:html={fill(item.a, { issues: ISSUES_URL })} />
+            <p class="prose-links max-w-[62ch] pb-6 leading-relaxed text-cream-soft" set:html={fill(item.a, { issues: ISSUES_URL, web: WEB_APP_URL })} />
           </details>
         ))
       }

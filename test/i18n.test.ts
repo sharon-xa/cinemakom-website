@@ -33,9 +33,14 @@ describe('dictionaries', () => {
     for (const s of leaves(ar)) expect(s).not.toMatch(/[٠-٩۰-۹]/);
   });
 
-  it('never mention Apple downloads beyond the one FAQ answer', () => {
-    const hits = leaves(en).filter((s) => /iphone|ipad|mac\b|ios|apple/i.test(s));
-    expect(hits).toEqual([en.faq.items[6]!.q]); // only the FAQ question
+  it('name Apple devices only for the web version (no Apple app)', () => {
+    const apple = /iphone|ipad|mac\b|ios|apple/i;
+    const allowed = [en.faq.items[6]!, en.download.devices.web, en.download.web].flatMap(leaves);
+    const hits = leaves(en).filter((s) => apple.test(s));
+    expect(hits.length).toBeGreaterThan(0);
+    for (const s of hits) expect(allowed, s).toContain(s);
+    // Never a download, store or install promise for Apple.
+    for (const s of hits) expect(s).not.toMatch(/download for (iphone|ipad|mac)|app store|testflight/i);
   });
 
   it('never call the app official', () => {

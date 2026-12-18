@@ -1,14 +1,15 @@
 ---
 // The box office (GUIDE §6): pick the device, then download its file.
 //
-// Step 1 is a radio group of four ticket cards; step 2 is one panel per
-// device. No JavaScript: CSS :has() shows the panel of the checked card.
+// Step 1 is a radio group of five ticket cards; step 2 is one panel per
+// device. The fifth (iPhone, iPad, Mac or another device) has no file: it
+// links to the web version, watch.cinemakom.com. No JavaScript: CSS :has() shows the panel of the checked card.
 // Without :has() (old TV browsers) the cards are hidden and every panel is
 // shown, one under the other, each with its own heading.
 //
 // Nothing is preselected by user agent. Until the visitor picks, a hidden
 // "no choice yet" radio is checked: the phone panel shows, or the device a
-// link points at (#android, #tv, #windows, #linux are the panels' ids). As
+// link points at (#android, #tv, #windows, #linux, #web are the panels' ids). As
 // soon as the visitor picks a card, their choice wins over the link.
 import SectionHead from './SectionHead.astro';
 import Icon, { type IconName } from './Icon.astro';
@@ -17,7 +18,7 @@ import Command from './Command.astro';
 import { dict, fill, type Locale } from '../i18n';
 import { INSTALL_SCRIPT_URL, ISSUES_URL, type Release, type Target } from '../lib/release';
 import { formatDate } from '../lib/format';
-import { absolute, pageUrl, tvAddress } from '../lib/url';
+import { absolute, pageUrl, tvAddress, WEB_APP_HOST, WEB_APP_URL } from '../lib/url';
 import { qrSvg } from '../lib/qr';
 
 interface Props {
@@ -29,12 +30,14 @@ const t = dict(locale);
 const d = t.download;
 const s = d.steps;
 
-type Device = 'phone' | 'tv' | 'windows' | 'linux';
-const devices: { key: Device; id: string; icon: IconName; targets: Target[] }[] = [
+type Device = 'phone' | 'tv' | 'windows' | 'linux' | 'web';
+const devices: { key: Device; id: string; icon: IconName; targets: Target[]; wide?: boolean }[] = [
   { key: 'phone', id: 'android', icon: 'phone', targets: ['android-arm64-v8a', 'android-armeabi-v7a', 'android-x86_64'] },
   { key: 'tv', id: 'tv', icon: 'tv', targets: ['android-armeabi-v7a', 'android-arm64-v8a'] },
   { key: 'windows', id: 'windows', icon: 'monitor', targets: ['windows-x64-setup', 'windows-x64'] },
   { key: 'linux', id: 'linux', icon: 'terminal', targets: ['linux-x64'] },
+  // No app here, so it sits apart: a full row under the four that download.
+  { key: 'web', id: 'web', icon: 'globe', targets: [], wide: true },
 ];
 
 const version = fill(t.hero.caption, {
@@ -76,7 +79,7 @@ const sums = (targets: Target[]) =>
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {
           devices.map((dev) => (
-            <label class:list={['card', `card-${dev.id}`]} for={`pick-${dev.id}`}>
+            <label class:list={['card', `card-${dev.id}`, dev.wide && 'sm:col-span-2 lg:col-span-4']} for={`pick-${dev.id}`}>
               <input type="radio" name="device" id={`pick-${dev.id}`} value={dev.id} class="sr-only" />
               <Icon name={dev.icon} size={28} class="shrink-0 text-cream-soft" />
               <span class="min-w-0 flex-1">
@@ -331,6 +334,20 @@ const sums = (targets: Target[]) =>
           </div>
         </details>
       </article>
+
+      {/* ---------- iPhone, iPad, Mac or another device: the web version ---------- */}
+      <article id="web" class="panel panel-web" aria-labelledby="h-web">
+        <h3 id="h-web" class="panel-title"><Icon name="globe" size={24} />{d.devices.web.name}</h3>
+        <p class="mb-5 max-w-[60ch] text-cream-soft">{d.web.lead}</p>
+        <div>
+          <a href={WEB_APP_URL} class="btn-primary min-h-14 w-full max-w-full px-7 text-center text-[1.0625rem] sm:w-auto">
+            <Icon name="globe" size={20} class="shrink-0" />
+            <span>{d.buttons.web}</span>
+          </a>
+          <p class="mt-2 text-caption text-dust"><bdi dir="ltr">{WEB_APP_HOST}</bdi></p>
+        </div>
+        <ul class="notes mt-6">{d.web.notes.map((x) => <li set:html={x} />)}</ul>
+      </article>
     </div>
   </div>
 
@@ -567,10 +584,12 @@ const sums = (targets: Target[]) =>
     .picker:has(#pick-tv:checked) .panel-tv,
     .picker:has(#pick-windows:checked) .panel-windows,
     .picker:has(#pick-linux:checked) .panel-linux,
+    .picker:has(#pick-web:checked) .panel-web,
     .picker:has(#pick-auto:checked):has(#tv:target) .panel-tv,
     .picker:has(#pick-auto:checked):has(#windows:target) .panel-windows,
     .picker:has(#pick-auto:checked):has(#linux:target) .panel-linux,
-    .picker:has(#pick-auto:checked):not(:has(#tv:target, #windows:target, #linux:target)) .panel-android {
+    .picker:has(#pick-auto:checked):has(#web:target) .panel-web,
+    .picker:has(#pick-auto:checked):not(:has(#tv:target, #windows:target, #linux:target, #web:target)) .panel-android {
       display: block;
     }
     /* The card of the panel shown. */
@@ -578,7 +597,8 @@ const sums = (targets: Target[]) =>
     .picker:has(#pick-auto:checked):has(#tv:target) .card-tv,
     .picker:has(#pick-auto:checked):has(#windows:target) .card-windows,
     .picker:has(#pick-auto:checked):has(#linux:target) .card-linux,
-    .picker:has(#pick-auto:checked):not(:has(#tv:target, #windows:target, #linux:target)) .card-android {
+    .picker:has(#pick-auto:checked):has(#web:target) .card-web,
+    .picker:has(#pick-auto:checked):not(:has(#tv:target, #windows:target, #linux:target, #web:target)) .card-android {
       --on: 1;
       border-color: var(--color-bulb);
       background: var(--color-booth-raised);

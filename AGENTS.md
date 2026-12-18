@@ -39,7 +39,7 @@ All of check, test, lint:rtl, build and budgets must pass before you finish.
 
 ## Don'ts
 - Never say or imply the site or app is official, or affiliated with Earthlink, Shabakaty or Cinemana. No logos or branding of theirs.
-- No Apple downloads or promises (iOS, macOS, tvOS are not supported).
+- No Apple app downloads or promises (iOS, macOS and tvOS apps aren't supported). The web version at watch.cinemakom.com may be offered to iPhone, iPad, Mac and other devices, always with the Earthlink limit and the fact that it can't download.
 - No ratings, scores, likes or "top rated" anything (the app has none).
 - No v1.0.0 upgrade or uninstall warnings (removed by the owner on 2026-11-27).
 - No analytics, trackers, cookies, cookie banners, font CDNs or third-party embeds. The only third-party request at runtime is the optional GitHub API refresh.

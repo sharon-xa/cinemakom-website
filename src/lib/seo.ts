@@ -8,7 +8,7 @@ import { dict, dicts, fill, LOCALES, type Locale } from '../i18n';
 import { TARGETS } from './targets';
 import { ISSUES_URL, REPO_URL, type Release } from './release';
 import { formatDate, formatSize } from './format';
-import { absolute, pageUrl, tvAddress, url, type Page } from './url';
+import { absolute, pageUrl, tvAddress, url, WEB_APP_URL, type Page } from './url';
 
 export const AUTHOR = { name: 'sharon-xa', url: 'https://github.com/sharon-xa' };
 
@@ -93,7 +93,7 @@ export function jsonLd({ locale, page, title, description, release, screenshots 
           mainEntity: t.faq.items.map((item) => ({
             '@type': 'Question',
             name: item.q,
-            acceptedAnswer: { '@type': 'Answer', text: plain(fill(item.a, { issues: ISSUES_URL })) },
+            acceptedAnswer: { '@type': 'Answer', text: plain(fill(item.a, { issues: ISSUES_URL, web: WEB_APP_URL })) },
           })),
         }
       : {}),
@@ -132,14 +132,14 @@ export function llmsTxt(release: Release): string {
     return f ? `[${f.name}](${f.url}) (${formatSize(f.bytes, 'en')})` : null;
   };
   const qa = (l: Locale) =>
-    dicts[l].faq.items.map((i) => `### ${i.q}\n\n${plain(fill(i.a, { issues: ISSUES_URL }))}\n`).join('\n');
+    dicts[l].faq.items.map((i) => `### ${i.q}\n\n${plain(fill(i.a, { issues: ISSUES_URL, web: WEB_APP_URL }))}\n`).join('\n');
   const features = (l: Locale) => dicts[l].features.items.map((i) => `- **${i.title}:** ${i.body}`).join('\n');
 
   return `# Cinemakom (سينماكم)
 
 > ${en.meta.description} ${en.footer.disclaimer}
 
-Cinemakom is an independent app for Cinemana, Shabakaty's streaming library of movies and series. It is free, needs no account, has no ads and no tracking, and is in Arabic and English. It is open source (MIT licence) on GitHub. There is no iPhone, iPad, Mac or Apple TV version.
+Cinemakom is an independent app for Cinemana, Shabakaty's streaming library of movies and series. It is free, needs no account, has no ads and no tracking, and is in Arabic and English. It is open source (MIT licence) on GitHub. There is no app for iPhone, iPad, Mac or Apple TV; on those, and on any device with a browser, the web version at ${WEB_APP_URL} works instead (also only on Earthlink in Iraq, and without downloads).
 
 - Latest version: ${release.version}, released ${formatDate(release.publishedAt, 'en')}
 - Works only on an Earthlink internet connection in Iraq (because Cinemana is only reachable there). Downloaded titles play offline anywhere.
@@ -152,6 +152,7 @@ Cinemakom is an independent app for Cinemana, Shabakaty's streaming library of m
 - [صفحة التحميل (Arabic)](${home('ar', 'download')})
 - [TV download page](${absolute(pageUrl('en', 'tv'))}): for Android TV, Google TV and TV boxes
 - [All versions on GitHub](${release.allReleasesUrl})
+- [Web version](${WEB_APP_URL}): ${en.download.devices.web.name}, in the browser, nothing to install
 
 ${devices
   .map((d) => `### ${d.name}: ${d.note}\n\n${d.targets.map(file).filter(Boolean).map((f) => `- ${f}`).join('\n') || `- ${en.download.notYet}`}`)
@@ -171,6 +172,7 @@ ${qa('en')}
 - آخر إصدار: ${release.version}، ${formatDate(release.publishedAt, 'ar')}
 - الموقع: ${home('ar')}
 - على التلفاز اكتب: ${tvAddress('ar')}
+- نسخة الويب (${ar.download.devices.web.name}): ${WEB_APP_URL}
 
 ### المزايا
 

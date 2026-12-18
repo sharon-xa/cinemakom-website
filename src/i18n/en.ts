@@ -148,6 +148,7 @@ const en = {
       tv: { name: 'Android TV, Google TV or TV box', note: 'Android 7.0 or newer' },
       windows: { name: 'Windows computer', note: '64-bit Windows, tested on Windows 11' },
       linux: { name: 'Linux computer', note: '64-bit (x86-64)' },
+      web: { name: 'iPhone, iPad, Mac or another device', note: 'In the browser, nothing to install' },
     },
     buttons: {
       phone: 'Download for Android phones',
@@ -157,12 +158,22 @@ const en = {
       linux: 'Download for Linux',
       windowsZip: 'Download the portable zip',
       appImage: 'Download the AppImage',
+      web: 'Open the web version',
     },
     tv: {
       option1: 'Option 1',
       option1Why: 'Works on nearly every TV. Many TVs run 32-bit Android, even with a 64-bit chip.',
       option2: 'Option 2',
       option2Why: 'Use this only if Option 1 says <em>App not installed</em>. Some newer TVs run 64-bit apps only.', // html
+    },
+    web: {
+      lead: 'There’s no app for iPhone, iPad or Mac, but Cinemakom also runs in the browser. Open it on the device you’ll watch on.',
+      notes: [
+        'Like the apps, it works only on an Earthlink connection in Iraq.',
+        'It can’t download titles: everything plays online.',
+        'Your favorites and Continue watching stay in that browser, on that device.',
+        'On an iPhone or iPad, open it in Safari, tap <em>Share</em>, then <em>Add to Home Screen</em> to open it like an app.', // html
+      ],
     },
     other: {
       title: 'Other versions',
@@ -280,7 +291,7 @@ const en = {
       },
       {
         q: 'Is there an iPhone or Mac version?',
-        a: 'No. Cinemakom is for Android phones and tablets, Android TV, Windows and Linux.',
+        a: 'There’s no app for iPhone, iPad or Mac, but the web version works in the browser: <a href="{web}">watch.cinemakom.com</a>. Like the apps, it works only on Earthlink in Iraq, and it can’t download titles.',
       },
       {
         q: 'How do I update?',

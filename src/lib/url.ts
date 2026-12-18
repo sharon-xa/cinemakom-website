@@ -7,6 +7,11 @@ export type Page = 'home' | 'tv';
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const SITE = (import.meta.env.SITE ?? 'https://cinemakom.com').replace(/\/$/, '');
 
+/** The web version (its own repo, sharon-xa/cinemakom-web): for iPhone, iPad,
+ *  Mac and any device with a browser. A link only, never embedded. */
+export const WEB_APP_URL = 'https://watch.cinemakom.com/';
+export const WEB_APP_HOST = 'watch.cinemakom.com';
+
 /** A path inside the site: url('fonts/x.woff2') → '/fonts/x.woff2'. */
 export function url(path = ''): string {
   return BASE + path.replace(/^\/+/, '');
