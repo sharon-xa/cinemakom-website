@@ -320,6 +320,36 @@ const en = {
     option2Note: 'Some newer TVs run 64-bit apps only.',
     after: 'When it has downloaded, open the file and allow this app to install unknown apps.',
     other: 'Phone, Windows or Linux? Open the full site',
+    // The rest of the page: for people who land here from a search, and for
+    // anyone whose install didn't work.
+    installTitle: 'How to install it',
+    install: [
+      'On the TV, open the <strong>Downloader</strong> app (by AFTVnews, free on the TV’s Play Store) or the TV’s browser, and type <bdi dir="ltr">{address}</bdi>.',
+      'Choose <em>Download for TV</em> (Option 1).',
+      'When it has downloaded, open the file. The first time, the TV asks you to let that app install unknown apps: allow it, go back and choose <em>Install</em>.',
+      'Cinemakom then appears with your other apps on the TV.',
+    ], // html
+    installOther:
+      'No Downloader or browser on the TV? Download the file on a computer, copy it to a USB stick and open it with the TV’s file manager. Or send it from your phone with an app such as <em>Send Files to TV</em>.', // html
+    failTitle: 'If it won’t install',
+    fail: [
+      '<em>App not installed</em>: download Option 2 instead. Some newer TVs run 64-bit apps only. A wrong file does no harm, so it’s safe to try both.',
+      'The TV blocks the file: allow the app that opened it (Downloader, the browser or the file manager) to install unknown apps. On most TVs that’s in <em>Settings</em> → <em>Apps</em> → <em>Security &amp; restrictions</em> → <em>Unknown sources</em>.',
+      'It needs Android 7.0 or newer: older TVs and boxes can’t run it.',
+    ], // html
+    devicesTitle: 'Which TVs it works on',
+    devices:
+      'Android TV and Google TV televisions, and TV boxes or sticks that run Android TV. Samsung (Tizen) and LG (webOS) TVs can’t install Android apps, so it won’t run on them.',
+    featuresTitle: 'Made for the remote',
+    features: [
+      'Its own TV interface: tabs across the top (Home, Search, Library, Downloads, Settings), driven by the arrow keys, OK and Back.',
+      'Search in Arabic or English with the TV’s keyboard.',
+      'Subtitles, Skip intro and the next episode, all from the remote.',
+      'Download movies, episodes or whole seasons. Downloaded titles play even when Cinemana can’t be reached.',
+    ],
+    updateTitle: 'Updating',
+    update:
+      'Open this page again on the TV and install the new version over the old one. Your favorites, history and downloads stay.',
   },
   notFound: {
     eyebrow: 'Error 404',

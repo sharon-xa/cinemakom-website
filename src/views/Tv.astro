@@ -3,6 +3,9 @@
 // Downloader app or a TV browser. Made for 960 × 540 CSS px and a remote:
 // big text, big targets, a thick focus ring, everything in one column so the
 // arrow keys go straight down, and the main button focused on arrival.
+// Under the buttons: how to install, what to do when it fails, which TVs,
+// what the app does there and how to update. Plain text, nothing focusable,
+// so the remote still goes from the buttons straight to the links below.
 // Keep these addresses working forever.
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
@@ -13,7 +16,7 @@ import { dict, fill, type Locale } from '../i18n';
 import { getRelease } from '../lib/release';
 import { formatDate, formatSize } from '../lib/format';
 import { jsonLd } from '../lib/seo';
-import { pageUrl } from '../lib/url';
+import { pageUrl, tvAddress } from '../lib/url';
 
 interface Props {
   locale: Locale;
@@ -81,6 +84,26 @@ const structured = jsonLd({
 
     <p class="mt-8 text-cream-soft">{t.tvPage.after}</p>
 
+    <div class="tv-body mt-4 text-cream-soft">
+      <h2>{t.tvPage.installTitle}</h2>
+      <ol class="tv-list list-decimal">
+        {t.tvPage.install.map((x) => <li set:html={fill(x, { address: tvAddress(locale) })} />)}
+      </ol>
+      <p class="mt-4" set:html={t.tvPage.installOther} />
+
+      <h2>{t.tvPage.failTitle}</h2>
+      <ul class="tv-list list-disc">{t.tvPage.fail.map((x) => <li set:html={x} />)}</ul>
+
+      <h2>{t.tvPage.devicesTitle}</h2>
+      <p>{t.tvPage.devices}</p>
+
+      <h2>{t.tvPage.featuresTitle}</h2>
+      <ul class="tv-list list-disc">{t.tvPage.features.map((x) => <li>{x}</li>)}</ul>
+
+      <h2>{t.tvPage.updateTitle}</h2>
+      <p>{t.tvPage.update}</p>
+    </div>
+
     <div class="mt-10 flex flex-col items-start gap-4 border-t border-velvet pt-8">
       <a href={pageUrl(locale, 'home', 'download')} class="tv-link">{t.tvPage.other}</a>
       <LangSwitch locale={locale} page="tv" class="tv-lang" />
@@ -141,6 +164,33 @@ const structured = jsonLd({
     text-decoration: underline;
     text-decoration-color: var(--color-bulb);
     text-underline-offset: 0.2em;
+  }
+  .tv-body h2 {
+    margin-block: 2.5rem 1rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-cream);
+  }
+  .tv-list {
+    display: grid;
+    gap: 0.75rem;
+    padding-inline-start: 1.75rem;
+  }
+  .tv-list ::marker {
+    color: var(--color-dust);
+  }
+  /* Words quoted from the screen: bold, never italic (Arabic has no italics). */
+  .tv-body :global(em),
+  .tv-body :global(strong) {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--color-cream);
+  }
+  @media (max-width: 37.49rem) {
+    .tv-body h2 {
+      font-size: 1.5rem;
+    }
   }
   :global(.tv-lang) {
     min-block-size: 4rem;
