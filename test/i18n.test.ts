@@ -35,7 +35,7 @@ describe('dictionaries', () => {
 
   it('name Apple devices only for the web version (no Apple app)', () => {
     const apple = /iphone|ipad|mac\b|ios|apple/i;
-    const allowed = [en.faq.items[6]!, en.download.devices.web, en.download.web].flatMap(leaves);
+    const allowed = [en.faq.items[6]!, en.download.devices.web, en.download.web, en.hero.webNote].flatMap(leaves);
     const hits = leaves(en).filter((s) => apple.test(s));
     expect(hits.length).toBeGreaterThan(0);
     for (const s of hits) expect(allowed, s).toContain(s);
