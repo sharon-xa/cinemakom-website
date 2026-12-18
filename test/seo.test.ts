@@ -32,7 +32,7 @@ describe('structured data', () => {
 
     it(`${locale}: uses only the site's own URLs and GitHub`, () => {
       for (const u of text.match(/https?:\/\/[^"\s]+/g)!) {
-        expect(u).toMatch(/^https:\/\/(cinemakom\.sharon-xa\.com\/|github\.com\/sharon-xa|schema\.org)/);
+        expect(u).toMatch(/^https:\/\/(cinemakom\.com\/|github\.com\/sharon-xa|schema\.org)/);
       }
     });
   }
@@ -44,7 +44,7 @@ describe('structured data', () => {
 
 describe('robots.txt and llms.txt', () => {
   it('robots.txt allows everything and points at the sitemap', () => {
-    expect(robotsTxt()).toBe('User-agent: *\nAllow: /\n\nSitemap: https://cinemakom.sharon-xa.com/sitemap-index.xml\n');
+    expect(robotsTxt()).toBe('User-agent: *\nAllow: /\n\nSitemap: https://cinemakom.com/sitemap-index.xml\n');
   });
 
   const llms = llmsTxt(release);

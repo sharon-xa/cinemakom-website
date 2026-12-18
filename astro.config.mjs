@@ -22,11 +22,11 @@ function lastChanged() {
 /** @type {string | undefined} */
 let lastmod;
 
-// The site lives at https://cinemakom.sharon-xa.com/ (a Render static site).
+// The site lives at https://cinemakom.com/ (a Render static site).
 // Every internal link goes through url() in src/lib/url.ts, so another domain
 // or a base path is a change to `site` (and `base`) here and nothing else.
 export default defineConfig({
-  site: 'https://cinemakom.sharon-xa.com',
+  site: 'https://cinemakom.com',
   trailingSlash: 'always',
   output: 'static',
   build: {

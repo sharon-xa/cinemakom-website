@@ -14,7 +14,7 @@ services:
     previews:
       generation: off
     domains:
-      - cinemakom.sharon-xa.com
+      - cinemakom.com
     envVars:
       # We install dependencies ourselves with `npm ci` (reproducible, from
       # package-lock.json), so Render shouldn't install them first.

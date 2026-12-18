@@ -6,7 +6,7 @@
 
 <p align="center">
   The website of <a href="https://github.com/sharon-xa/cinemakom">Cinemakom</a>, a free, unofficial app for Cinemana on Android, Android TV, Windows and Linux.<br>
-  <a href="https://cinemakom.sharon-xa.com/"><strong>cinemakom.sharon-xa.com</strong></a>
+  <a href="https://cinemakom.com/"><strong>cinemakom.com</strong></a>
 </p>
 
 <p align="center"><a href="#العربية">العربية</a> · <a href="#english">English</a> · <a href="#development">Development</a></p>
@@ -17,7 +17,7 @@
 
 **سينمانا، بس أحلى.** سينماكم تطبيق مجاني وغير رسمي لمشاهدة أفلام ومسلسلات سينمانا على الهاتف والتلفزيون والكمبيوتر.
 
-**للتحميل:** افتح **[cinemakom.sharon-xa.com](https://cinemakom.sharon-xa.com/)** واختر جهازك. تجد هناك أحدث إصدار وخطوات التثبيت. على التلفزيون، اكتب <code dir="ltr">cinemakom.sharon-xa.com/tv</code> في تطبيق Downloader أو في المتصفح.
+**للتحميل:** افتح **[cinemakom.com](https://cinemakom.com/)** واختر جهازك. تجد هناك أحدث إصدار وخطوات التثبيت. على التلفزيون، اكتب <code dir="ltr">cinemakom.com/tv</code> في تطبيق Downloader أو في المتصفح.
 
 | الجهاز | المتطلبات |
 | --- | --- |
@@ -40,7 +40,7 @@
 
 **Cinemana, from a better seat.** Cinemakom is a free, unofficial app for watching Cinemana's movies and series on your phone, TV and computer.
 
-**To download:** open **[cinemakom.sharon-xa.com/en](https://cinemakom.sharon-xa.com/en/)** and pick your device. You'll find the latest version and the install steps there. On a TV, type `cinemakom.sharon-xa.com/tv` into the Downloader app or the browser.
+**To download:** open **[cinemakom.com/en](https://cinemakom.com/en/)** and pick your device. You'll find the latest version and the install steps there. On a TV, type `cinemakom.com/tv` into the Downloader app or the browser.
 
 | Device | Needs |
 | --- | --- |

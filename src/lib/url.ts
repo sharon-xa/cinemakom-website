@@ -5,7 +5,7 @@ import type { Locale } from './format';
 export type Page = 'home' | 'tv';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const SITE = (import.meta.env.SITE ?? 'https://cinemakom.sharon-xa.com').replace(/\/$/, '');
+const SITE = (import.meta.env.SITE ?? 'https://cinemakom.com').replace(/\/$/, '');
 
 /** A path inside the site: url('fonts/x.woff2') → '/fonts/x.woff2'. */
 export function url(path = ''): string {
@@ -24,7 +24,7 @@ export function absolute(path: string): string {
   return SITE + path;
 }
 
-/** The short TV address people type on a remote: 'cinemakom.sharon-xa.com/tv'. */
+/** The short TV address people type on a remote: 'cinemakom.com/tv'. */
 export function tvAddress(locale: Locale = 'ar'): string {
   return absolute(pageUrl(locale, 'tv'))
     .replace(/^https?:\/\//, '')
