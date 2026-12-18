@@ -6,13 +6,14 @@ const en = {
   meta: {
     lang: 'en',
     dir: 'ltr',
-    // The search title leads with what people search for; social cards get the tagline.
-    title: 'Cinemakom: free app for Cinemana on Android, TV, Windows and Linux',
+    // The search title leads with what people search for, in at most 60 characters
+    // (Google cuts the rest); social cards get the tagline.
+    title: 'Cinemakom: free Cinemana app for Android, TV and PC',
     ogTitle: 'Cinemakom: Cinemana, from a better seat',
     description:
       'A free, unofficial app for watching Cinemana’s movies and series on Android phones (APK), Android TV and PCs with Windows or Linux. Works on Earthlink in Iraq.',
     ogAlt: 'Cinemakom: a free, unofficial app for Cinemana',
-    tvTitle: 'Cinemakom for Android TV: a free app for Cinemana on TVs and TV boxes',
+    tvTitle: 'Cinemakom for Android TV and TV boxes: free Cinemana app',
     tvDescription:
       'Download Cinemakom free for Android TV, Google TV and TV boxes: the APK and how to install it. An unofficial app for Cinemana that works on Earthlink in Iraq.',
     notFoundTitle: 'This screen is dark · Cinemakom',

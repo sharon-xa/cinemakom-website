@@ -47,6 +47,16 @@ describe('dictionaries', () => {
     for (const s of [...leaves(en)]) expect(s).not.toMatch(/\bofficial (app|client|partner)/i);
   });
 
+  it('keep search titles within the 60 characters Google shows, name first', () => {
+    for (const t of [ar, en]) {
+      for (const title of [t.meta.title, t.meta.tvTitle]) {
+        expect(title.length, title).toBeLessThanOrEqual(60);
+        expect(title.startsWith(t.brand.name), title).toBe(true);
+        expect(title).toContain('Cinemakom');
+      }
+    }
+  });
+
   it('has 5–7 features and 6–9 questions', () => {
     expect(en.features.items.length).toBeGreaterThanOrEqual(5);
     expect(en.features.items.length).toBeLessThanOrEqual(7);
