@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import Bulbs from './Bulbs.astro';
 import LangSwitch from './LangSwitch.astro';
 import { dict, fill, type Locale } from '../i18n';
-import { url, type Page } from '../lib/url';
+import { pageUrl, url, type Page } from '../lib/url';
 import { REPO_URL, getRelease } from '../lib/release';
 import { formatDate } from '../lib/format';
 
@@ -29,6 +29,17 @@ const licences = [
     <Mark size={56} label={t.brand.name} />
     <div class="max-w-[62ch] space-y-4 text-caption text-dust">
       <p class="text-body text-cream-soft">{t.footer.disclaimer}</p>
+      <ul class="flex flex-wrap items-center gap-x-6">
+        {
+          (['tv', 'pc'] as const).map((p) => (
+            <li>
+              <a href={pageUrl(locale, p)} class="inline-flex min-h-11 items-center text-cream-soft underline decoration-velvet-strong underline-offset-4 hover:text-cream">
+                {t.footer.pages[p]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
       <p
         set:html={fill(t.footer.built, {
           tag: `<bdi dir="ltr" data-version="tag">${release.tag}</bdi>`,

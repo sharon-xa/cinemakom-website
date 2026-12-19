@@ -68,7 +68,7 @@ export function jsonLd({ locale, page, title, description, release, screenshots 
     softwareVersion: release.version,
     datePublished: release.publishedAt,
     releaseNotes: release.pageUrl,
-    downloadUrl: absolute(pageUrl(locale, page === 'tv' ? 'tv' : 'home', page === 'tv' ? '' : 'download')),
+    downloadUrl: absolute(pageUrl(locale, page, page === 'home' ? 'download' : '')),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     isAccessibleForFree: true,
     inLanguage: [...LOCALES],
@@ -151,6 +151,7 @@ Cinemakom is an independent app for Cinemana, Shabakaty's streaming library of m
 - [Download page (English)](${home('en', 'download')}): pick the device, then the file, with install steps
 - [صفحة التحميل (Arabic)](${home('ar', 'download')})
 - [TV download page](${absolute(pageUrl('en', 'tv'))}): for Android TV, Google TV and TV boxes
+- [PC download page](${absolute(pageUrl('en', 'pc'))}) ([Arabic](${absolute(pageUrl('ar', 'pc'))})): for Windows and Linux computers, no emulator needed
 - [All versions on GitHub](${release.allReleasesUrl})
 - [Web version](${WEB_APP_URL}): ${en.download.devices.web.name}, in the browser, nothing to install
 

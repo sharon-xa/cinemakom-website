@@ -2,7 +2,7 @@
 // new base path is a change to astro.config.mjs only.
 import type { Locale } from './format';
 
-export type Page = 'home' | 'tv';
+export type Page = 'home' | 'tv' | 'pc';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const SITE = (import.meta.env.SITE ?? 'https://cinemakom.com').replace(/\/$/, '');
@@ -20,7 +20,7 @@ export function url(path = ''): string {
 /** The URL of a page in a language: pageUrl('en', 'tv') → '/en/tv/'. */
 export function pageUrl(locale: Locale, page: Page, hash = ''): string {
   const prefix = locale === 'en' ? 'en/' : '';
-  const rest = page === 'tv' ? 'tv/' : '';
+  const rest = page === 'home' ? '' : `${page}/`;
   return url(prefix + rest) + (hash ? `#${hash.replace(/^#/, '')}` : '');
 }
 

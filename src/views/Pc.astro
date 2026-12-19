@@ -1,0 +1,199 @@
+---
+// The PC page (GUIDE §6.6), at /pc/ and /en/pc/: for people who search for
+// Cinemana on a computer and are offered Android emulators. The Windows
+// installer and the Linux command with their steps, then what the app does
+// there. The rarer things (portable zip, AppImage, uninstalling, checksums)
+// stay on the home page, linked from each panel.
+import { Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import FileLink from '../components/FileLink.astro';
+import Command from '../components/Command.astro';
+import Refresh from '../components/Refresh.astro';
+import { dict, fill, type Locale } from '../i18n';
+import { INSTALL_SCRIPT_URL, getRelease } from '../lib/release';
+import { formatDate } from '../lib/format';
+import { jsonLd } from '../lib/seo';
+import { absolute, pageUrl } from '../lib/url';
+import { placeholder, screen } from '../lib/screens';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = dict(locale);
+const p = t.pcPage;
+const d = t.download;
+const s = d.steps;
+const release = await getRelease();
+// As on the home page: without the installer or install.sh in a release, the
+// zip and the AppImage lead instead.
+const winSetup = Boolean(release.files['windows-x64-setup']);
+const linuxScript = release.installScript && Boolean(release.files['linux-x64']);
+const version = fill(t.hero.caption, {
+  version: `<bdi dir="ltr" data-version="version">${release.version}</bdi>`,
+  date: `<span data-version="date">${formatDate(release.publishedAt, locale)}</span>`,
+});
+const shotName = `desktop-home-${locale}`;
+const shot = screen(shotName);
+const structured = jsonLd({
+  locale,
+  page: 'pc',
+  title: t.meta.pcTitle,
+  description: t.meta.pcDescription,
+  release,
+  screenshots: [absolute((await getImage({ src: shot, format: 'webp', width: 1280 })).src)],
+});
+---
+
+<Base locale={locale} page="pc" title={t.meta.pcTitle} description={t.meta.pcDescription} jsonLd={structured} release={release.tag}>
+  <Header locale={locale} page="pc" />
+  <main id="main" class="wrap pt-10 pb-10 sm:pt-16">
+    <p class="eyebrow mb-3">{p.eyebrow}</p>
+    <h1 class="section-title">{p.title}</h1>
+    <p class="mt-5 max-w-[56ch] text-[1.1875rem] leading-relaxed text-cream-soft">{p.lead}</p>
+    <p class="mt-4 max-w-[60ch] leading-relaxed text-cream-soft" role="note">
+      <Icon name="signal" size={20} class="me-1.5 inline-block align-[-4px] text-bulb" />
+      <strong class="font-semibold text-cream">{t.hero.earthlinkTitle}.</strong>{' '}{t.hero.earthlink}
+    </p>
+
+    <section class="mt-12 sm:mt-16" aria-labelledby="pc-download">
+      <h2 id="pc-download" class="section-title">{p.downloadTitle}</h2>
+      <p class="mt-3 text-caption text-dust" set:html={version} />
+      <div class="mt-6 grid items-start gap-6 lg:grid-cols-2">
+        <article class="panel" aria-labelledby="pc-windows">
+          <h3 id="pc-windows" class="panel-title"><Icon name="monitor" size={24} />{d.devices.windows.name}</h3>
+          <p class="mb-4 text-caption text-dust">{d.devices.windows.note}</p>
+          <FileLink locale={locale} release={release} target={winSetup ? 'windows-x64-setup' : 'windows-x64'} label={d.buttons.windows} primary />
+          <h4>{d.install}</h4>
+          <ol class="steps">
+            {(winSetup ? [s.windowsSetup[0], s.smartScreen, s.windowsSetup[1]] : [...s.windows, s.smartScreen]).map((x) => <li set:html={x} />)}
+          </ol>
+          <h4>{d.update}</h4>
+          <p>{winSetup ? s.windowsSetupUpdate : s.windowsUpdate}</p>
+          <a href={pageUrl(locale, 'home', 'windows')} class="more">{p.more}</a>
+        </article>
+
+        <article class="panel" aria-labelledby="pc-linux">
+          <h3 id="pc-linux" class="panel-title"><Icon name="terminal" size={24} />{d.devices.linux.name}</h3>
+          {
+            linuxScript ? (
+              <>
+                <p set:html={s.linuxScriptLead} />
+                <Command locale={locale} text={`curl -fsSL ${INSTALL_SCRIPT_URL} | bash`} />
+                <p class="mt-3" set:html={p.linuxAfter} />
+              </>
+            ) : (
+              <FileLink locale={locale} release={release} target="linux-x64" label={d.buttons.linux} primary />
+            )
+          }
+          <p class="mt-4 text-caption text-dust">{s.linuxNeeds}</p>
+          <h4>{d.update}</h4>
+          <p>{linuxScript ? s.linuxScriptUpdate : s.linuxAppImageUpdate}</p>
+          <a href={pageUrl(locale, 'home', 'linux')} class="more">{p.more}</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="mt-14 sm:mt-20" aria-labelledby="pc-features">
+      <h2 id="pc-features" class="section-title">{p.featuresTitle}</h2>
+      <div class="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+        <ul class="notes">{p.features.map((x) => <li>{x}</li>)}</ul>
+        <div class="rounded-panel border border-velvet bg-booth p-1.5 sm:p-2.5">
+          <Picture
+            src={shot}
+            alt={t.hero.desktopAlt}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpg"
+            widths={[480, 720, 960, 1280]}
+            sizes="(min-width: 64rem) 560px, 92vw"
+            loading="lazy"
+            decoding="async"
+            style={placeholder(shotName)}
+            class="lqip block h-auto w-full rounded-card bg-screen"
+          />
+        </div>
+      </div>
+    </section>
+
+    <p class="mt-12">
+      <a href={pageUrl(locale, 'home', 'download')} class="btn-secondary max-w-full py-3 text-center">{p.other}</a>
+    </p>
+  </main>
+  <Footer locale={locale} page="pc" />
+  <Refresh />
+</Base>
+
+<style>
+  .panel {
+    min-inline-size: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--color-velvet);
+    border-radius: var(--radius-panel);
+    background: var(--color-booth);
+    color: var(--color-cream-soft);
+    line-height: 1.6;
+  }
+  @media (min-width: 37.5rem) {
+    .panel {
+      padding: 2rem;
+    }
+  }
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block-end: 1rem;
+    font-size: var(--text-title);
+    font-weight: 600;
+    color: var(--color-cream);
+  }
+  .panel h4 {
+    margin-block: 1.5rem 0.75rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--color-velvet);
+    font-weight: 600;
+    color: var(--color-cream);
+  }
+  .steps,
+  .notes {
+    display: grid;
+    gap: 0.75rem;
+    padding-inline-start: 1.5rem;
+    color: var(--color-cream-soft);
+    line-height: 1.6;
+  }
+  .steps {
+    list-style: decimal;
+  }
+  .notes {
+    list-style: disc;
+  }
+  .steps ::marker,
+  .notes ::marker {
+    color: var(--color-dust);
+  }
+  /* Words quoted from the screen: bold, never italic (Arabic has no italics). */
+  .panel :global(em) {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--color-cream);
+  }
+  .panel :global(code) {
+    font-family: var(--font-mono);
+    font-size: max(0.875em, 0.8125rem);
+    unicode-bidi: isolate;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    margin-block-start: 1rem;
+    color: var(--color-cream);
+    text-decoration: underline;
+    text-decoration-color: var(--color-bulb);
+    text-underline-offset: 0.2em;
+  }
+</style>

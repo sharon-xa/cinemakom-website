@@ -68,3 +68,15 @@ describe('robots.txt and llms.txt', () => {
     expect(plain('Use <em>Option&nbsp;2</em> &amp; <a href="#x">go</a>.')).toBe('Use Option 2 & go.');
   });
 });
+
+describe('the PC page', () => {
+  it('points its structured data at itself', () => {
+    for (const locale of LOCALES) {
+      const t = dicts[locale];
+      const graph = jsonLd({ locale, page: 'pc', title: t.meta.pcTitle, description: t.meta.pcDescription, release })['@graph'] as Record<string, unknown>[];
+      const address = `https://cinemakom.com/${locale === 'en' ? 'en/' : ''}pc/`;
+      expect(graph.find((n) => n['@type'] === 'WebPage')!.url).toBe(address);
+      expect(graph.find((n) => n['@type'] === 'SoftwareApplication')!.downloadUrl).toBe(address);
+    }
+  });
+});

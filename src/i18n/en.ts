@@ -16,6 +16,9 @@ const en = {
     tvTitle: 'Cinemakom for Android TV and TV boxes: free Cinemana app',
     tvDescription:
       'Download Cinemakom free for Android TV, Google TV and TV boxes: the APK and how to install it. An unofficial app for Cinemana that works on Earthlink in Iraq.',
+    pcTitle: 'Cinemakom for PC: free Cinemana app for Windows and Linux',
+    pcDescription:
+      'Download Cinemakom free for Windows and Linux computers: a real desktop app, no Android emulator. An unofficial app for Cinemana that works on Earthlink in Iraq.',
     notFoundTitle: 'This screen is dark · Cinemakom',
   },
   brand: {
@@ -309,6 +312,7 @@ const en = {
   footer: {
     disclaimer:
       'Cinemakom is an independent project. It isn’t made by, or affiliated with, Earthlink, Shabakaty or Cinemana.',
+    pages: { tv: 'Cinemakom for TVs', pc: 'Cinemakom for PC' },
     source: 'Source code on GitHub',
     built: 'This page offers Cinemakom {tag}, released {date}.',
     fonts: 'Typefaces: Big Shoulders Display, Reem Kufi, IBM Plex Sans and IBM Plex Sans Arabic, under the SIL Open Font License.',
@@ -351,6 +355,23 @@ const en = {
     updateTitle: 'Updating',
     update:
       'Open this page again on the TV and install the new version over the old one. Your favorites, history and downloads stay.',
+  },
+  pcPage: {
+    eyebrow: 'Windows and Linux',
+    title: 'Cinemana on your PC',
+    lead: 'Cinemakom is a free, unofficial app for watching Cinemana’s movies and series on your computer. It’s a real desktop app, so you don’t need an Android emulator.',
+    downloadTitle: 'Download and install',
+    linuxAfter:
+      'Cinemakom then appears in your app menu, or run <code dir="ltr">cinemakom</code>. The command downloads the newest version, checks it and sets it up.', // html
+    more: 'Other versions, uninstalling and checking the file',
+    featuresTitle: 'Made for the computer',
+    features: [
+      'Up to 4K, in a window or full screen, with Arabic and English subtitles.',
+      'Right-click menus, full keyboard control, and search always at the top.',
+      'Download movies, episodes or whole seasons to a folder you choose. They play anywhere, without internet.',
+      'It remembers where you stopped, with Favorites, Skip intro and the next episode. No account and no ads.',
+    ],
+    other: 'Phone, TV or another device? See every download',
   },
   notFound: {
     eyebrow: 'Error 404',

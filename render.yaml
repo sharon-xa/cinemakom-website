@@ -72,5 +72,11 @@ services:
         source: /en/TV
         destination: /en/tv/
       - type: redirect
+        source: /pc
+        destination: /pc/
+      - type: redirect
+        source: /en/pc
+        destination: /en/pc/
+      - type: redirect
         source: /en
         destination: /en/

@@ -49,7 +49,7 @@ describe('dictionaries', () => {
 
   it('keep search titles within the 60 characters Google shows, name first', () => {
     for (const t of [ar, en]) {
-      for (const title of [t.meta.title, t.meta.tvTitle]) {
+      for (const title of [t.meta.title, t.meta.tvTitle, t.meta.pcTitle]) {
         expect(title.length, title).toBeLessThanOrEqual(60);
         expect(title.startsWith(t.brand.name), title).toBe(true);
         expect(title).toContain('Cinemakom');

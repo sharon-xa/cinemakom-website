@@ -216,6 +216,10 @@ A page made for TV browsers (the Downloader app's browser, the TV's own browser)
 - Big text (body ≥ 24 px), big targets (≥ 64 px tall), an obvious focus ring (3 px `bulb`), everything reachable with the arrow keys in a straight line. No hover-only things, no `<details>` that hide the main action.
 - The short address is what the owner tells people to type, so keep `/tv/` working forever.
 
+### 6.6 The PC page (`/pc/` and `/en/pc/`)
+
+For people who search for "سينمانا للكمبيوتر" or "Cinemana for PC" (2026-12-20): Google offered them only Android emulators. It says it is a desktop app and needs no emulator, gives the Windows installer and the Linux command with their steps (the same strings as the home page's panels), and sends everything else (portable zip, AppImage, uninstalling, checksums) to the home page's `#windows` and `#linux`. The footer links to it and to the TV page. There is no Android page: the home page covers it.
+
 ---
 
 ## 7. Pages and content
@@ -223,6 +227,7 @@ A page made for TV browsers (the Downloader app's browser, the TV's own browser)
 ### 7.1 Site map
 - `/` (Arabic) and `/en/`: the one-page site (sections below).
 - `/tv/` and `/en/tv/`: the TV page (§6.5).
+- `/pc/` and `/en/pc/`: the PC page (§6.6).
 - `/404.html`: a friendly "this screen is dark" page in both languages, with links home.
 - `/version.json` (§5.1). `sitemap-index.xml`, `robots.txt`.
 - A credits section or page for the fonts' SIL OFL licences.
