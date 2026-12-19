@@ -157,7 +157,7 @@ const en = {
       web: { name: 'iPhone, iPad, Mac or another device', note: 'In the browser, nothing to install' },
     },
     buttons: {
-      phone: 'Download for Android phones',
+      phone: 'Download for Android',
       tv1: 'Download for TV',
       tv2: 'Download Option 2',
       windows: 'Download for Windows',

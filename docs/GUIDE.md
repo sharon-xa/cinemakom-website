@@ -168,7 +168,7 @@ Every download area has a small "All versions on GitHub" link to `https://github
 ### 6.1 Rules
 - The visitor chooses **the device that will run Cinemakom**. Say plainly at the top: "You can download here and install it on another device."
 - Each file is explained in everyday words. Technical names (`arm64-v8a`) appear only in small type, for people who know.
-- Every button says what it gives: **"Download for Android phones · 39 MB"**.
+- Every button says what it gives: **"Download for Android · 39 MB"**. On phones the size sits under the button and the file name is left out, so the label stays on one line (2026-12-20).
 - A button is a plain `<a href>` to the file. No interstitials, no countdowns, no "thank you" page.
 
 ### 6.2 Devices (step 1)

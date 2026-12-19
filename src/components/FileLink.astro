@@ -1,7 +1,9 @@
 ---
 // One download (GUIDE §6.1): a plain link to the release file that says what
-// it gives and how big it is, with the exact file name in small type. When
-// the release lacks the file: a short note and the link to every version.
+// it gives and how big it is, with the exact file name in small type. On
+// phones the label has the button to itself: the size goes under it and the
+// name is left out. When the release lacks the file: a short note and the link
+// to every version.
 //
 // The data-target* attributes are the hooks for the runtime refresh (W5): it
 // swaps href, size and name when GitHub has a newer release than this build.
@@ -31,7 +33,7 @@ const file = release.files[target];
         href={file.url}
         data-target={target}
         class:list={[
-          primary ? 'btn-primary min-h-14 px-7 text-[1.0625rem]' : 'btn-secondary',
+          primary ? 'btn-primary min-h-14 text-[1.0625rem] max-sm:px-4 sm:px-7' : 'btn-secondary',
           'w-full max-w-full text-center sm:w-auto',
           cls,
         ]}
@@ -39,13 +41,17 @@ const file = release.files[target];
         <Icon name="download" size={20} class="shrink-0" />
         <span>
           {label}{' '}
-          {/* On phones the size has its own line, so the dot never starts one. */}
-          <span class="whitespace-nowrap max-sm:block max-sm:text-caption">
-            <span class="opacity-70 max-sm:hidden">·</span> <bdi data-target-size={target}>{formatSize(file.bytes, locale)}</bdi>
+          {/* On phones the button is only its label; the size goes under it. */}
+          <span class="whitespace-nowrap max-sm:hidden">
+            <span class="opacity-70">·</span> <bdi data-target-size={target}>{formatSize(file.bytes, locale)}</bdi>
           </span>
         </span>
       </a>
-      <p class="mt-2 text-caption break-all text-dust">
+      <p class="mt-2.5 text-center text-caption text-dust sm:hidden">
+        <bdi data-target-size={target}>{formatSize(file.bytes, locale)}</bdi>
+      </p>
+      {/* Too long for a phone's line; it's under "Check the file" too. */}
+      <p class="mt-2 text-caption break-all text-dust max-sm:hidden">
         {t.download.tech}: <code dir="ltr" class="font-mono text-[0.8125rem]" data-target-name={target}>{file.name}</code>
       </p>
     </div>
